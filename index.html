@@ -559,6 +559,84 @@
   .str-bar { height: 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(--surface-alt); overflow: hidden; margin-top: 6px; }
   .str-fill { height: 100%; width: 0; transition: width 0.2s ease, background-color 0.2s ease; }
 
+  /* ==================== DOWNLOADER HUB (MEDIA ONLINE) ==================== */
+  .dl-plat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .dl-plat-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 10px; border: 2px solid var(--ink); border-radius: 7px;
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 800;
+    cursor: pointer; box-shadow: 2px 2px 0 var(--ink);
+    transition: transform 0.12s ease, background-color 0.14s ease;
+  }
+  .dl-plat-pill:hover { transform: translate(-1px, -1px); background: var(--cream); }
+  .dl-plat-pill.active { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+  .dl-plat-pill svg { width: 17px; height: 17px; display: block; flex-shrink: 0; }
+  .dl-sr-row {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding: 9px; border: 2px solid var(--ink); border-radius: 7px;
+    background: var(--surface); margin-bottom: 8px;
+  }
+  .dl-sr-thumb {
+    width: 68px; height: 48px; object-fit: cover; border: 2px solid var(--ink); border-radius: 5px; flex-shrink: 0; background: #1A1A2E;
+  }
+  .dl-res-box {
+    border: var(--border-lg); border-radius: 9px; background: var(--cream);
+    box-shadow: var(--shadow); padding: 14px; margin-bottom: 14px;
+  }
+  .dl-res-body { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+  .dl-res-thumb {
+    width: 148px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    border: var(--border); border-radius: 7px; background: #1A1A2E; flex-shrink: 0;
+  }
+  .dl-media-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .dl-hist-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 10px 11px; border: 2px solid var(--ink); border-radius: 8px;
+    background: var(--surface); margin-bottom: 8px; box-shadow: var(--shadow-sm);
+  }
+  .dl-prog {
+    display: flex; align-items: center; gap: 10px; padding: 11px 13px;
+    border: var(--border); border-radius: 8px; background: var(--blue);
+    font-size: 12.5px; font-weight: 800; margin-bottom: 12px;
+  }
+  @keyframes tSpin { to { transform: rotate(360deg); } }
+  .t-spin {
+    width: 16px; height: 16px; border: 2.5px solid var(--ink); border-top-color: transparent;
+    border-radius: 50%; animation: tSpin 0.7s linear infinite; flex-shrink: 0;
+  }
+  .dl-warn {
+    margin-top: 10px; padding: 8px 10px; border: 2px solid var(--ink); border-radius: 6px;
+    background: var(--peach); font-size: 11.5px; font-weight: 700;
+  }
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 120;
+    background: rgba(18, 21, 36, 0.56); backdrop-filter: blur(2px);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-box {
+    width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border: var(--border-lg); border-radius: 10px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .modal-head {
+    background: var(--yellow); border-bottom: var(--border-lg);
+    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .modal-body { padding: 15px; }
+  .modal-foot {
+    padding: 11px 15px; border-top: 2px dashed rgba(26, 26, 46, 0.22);
+    display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;
+  }
+  .pl-pick-list {
+    display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;
+    padding: 8px; border: 2px solid var(--ink); border-radius: 7px; background: var(--surface-alt);
+  }
+  .pl-pick-item {
+    display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .nav-item.active[data-nav-tool="downloader"] { background: var(--blue); }
+
   .toast-wrap {
     position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
     z-index: 90; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none;
@@ -614,7 +692,7 @@
         </div>
         <div>
           <div class="brand-name">KOTAKHUB</div>
-          <div class="brand-sub">Tools Offline (9)</div>
+          <div class="brand-sub">10 Alat (Offline + DL)</div>
         </div>
       </a>
 
@@ -637,6 +715,11 @@
       </div>
 
       <div class="side-group">
+        <div class="side-cat">MEDIA &amp; DOWNLOAD</div>
+        <button type="button" class="nav-item" data-nav-tool="downloader"><span class="side-ico-chip" data-ico="downloader"></span><span>Downloader YT / Sosmed</span></button>
+      </div>
+
+      <div class="side-group">
         <div class="side-cat">KALKULATOR &amp; KEAMANAN</div>
         <button type="button" class="nav-item" data-nav-tool="splitbill"><span class="side-ico-chip" data-ico="splitbill"></span><span>Split Bill WA</span></button>
         <button type="button" class="nav-item" data-nav-tool="ipk"><span class="side-ico-chip" data-ico="ipk"></span><span>Kalkulator IPK</span></button>
@@ -645,7 +728,7 @@
       </div>
 
       <div class="side-foot">
-        <div class="badge badge-mint" style="justify-content:center;">100% LOKAL &middot; NO LOGIN</div>
+        <div class="badge badge-mint" style="justify-content:center;">BEBAS PAKAI &middot; NO LOGIN</div>
         <a href="https://savingiki.my.id" class="btn btn-primary btn-sm btn-block">KotakHub Utama &#8599;</a>
       </div>
     </aside>
@@ -684,9 +767,9 @@
               <p class="hero-desc">Semua dokumen, KTP, pasfoto, &amp; tanda tangan diproses langsung di HP/PC kamu. Nol login, nol kuota server, siap dipakai kapan saja.</p>
             </div>
             <div class="hero-stats">
-              <div class="stat-pill"><b>9</b><span>Alat</span></div>
-              <div class="stat-pill"><b>0</b><span>Upload</span></div>
-              <div class="stat-pill"><b>PDF</b><span>Native</span></div>
+              <div class="stat-pill"><b>10</b><span>Alat</span></div>
+              <div class="stat-pill"><b>9</b><span>Offline</span></div>
+              <div class="stat-pill"><b>DL</b><span>Online</span></div>
             </div>
           </div>
 
@@ -695,10 +778,11 @@
               <span class="search-ico" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
               </span>
-              <input id="toolSearch" class="search-input" type="search" placeholder="Cari alat (mis. pdf, ktp, pasfoto, ipk, wa)...">
+              <input id="toolSearch" class="search-input" type="search" placeholder="Cari alat (mis. download, tiktok, yt, pdf, ktp, ipk)...">
             </div>
             <div class="cat-chips" id="catChips">
-              <button type="button" class="chip active" data-cat="all">Semua (9)</button>
+              <button type="button" class="chip active" data-cat="all">Semua (10)</button>
+              <button type="button" class="chip" data-cat="media">Download (1)</button>
               <button type="button" class="chip" data-cat="dokumen">Dokumen (3)</button>
               <button type="button" class="chip" data-cat="foto">Foto (2)</button>
               <button type="button" class="chip" data-cat="hitung">Kalkulator (3)</button>
@@ -1017,7 +1101,100 @@
             </div>
           </div>
         </section>
+        <!-- 10. DOWNLOADER HUB (BEBAS PAKAI; PIN ADMIN HANYA UNTUK + PLAYLIST & HAPUS RIWAYAT) -->
+        <section id="panel-downloader" class="tool-panel hidden">
+          <div class="tool-hero tone-blue">
+            <div class="tool-hero-top">
+              <div class="tool-hero-id">
+                <div class="tool-hero-ico" data-ico="downloader"></div>
+                <div style="min-width:0;">
+                  <div class="tool-hero-badges">
+                    <span class="badge badge-pixel badge-yellow">MEDIA</span>
+                    <span class="badge badge-mint" id="dlConnBadge">Menghubungkan...</span>
+                    <span class="badge badge-lilac hidden" id="dlAdminBadge">Admin Aktif</span>
+                  </div>
+                  <h2 class="card-title">DOWNLOADER YT &amp; SOSMED</h2>
+                  <p class="hint">Bebas download tanpa login. <strong>PIN Admin</strong> hanya diminta saat tambah lagu ke <strong>Playlist Utama</strong> atau hapus riwayat.</p>
+                </div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm hidden" id="btnDlAdminLock">Kunci Admin</button>
+                <button type="button" class="btn btn-sm" id="btnDlServerCfg">Server</button>
+                <button type="button" class="btn btn-sm" data-nav-tool="home">&larr; Semua Alat</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dlServerCfgBox" class="card tone-cream hidden">
+            <div class="form-grid">
+              <div class="field" style="grid-column:1 / -1;">
+                <label for="dlApiUrlInput">URL Web App Google Apps Script (/exec)</label>
+                <input id="dlApiUrlInput" class="input mono" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnDlAutoCfg">Deteksi Otomatis</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btnDlSaveCfg">Simpan &amp; Hubungkan</button>
+            </div>
+          </div>
+
+          <div class="dl-plat-row" id="dlPlatRow"></div>
+
+          <div id="dlYtSearchBox" class="card tone-aqua">
+            <div class="card-title" style="font-size:11.5px;margin-bottom:8px;">CARI LAGU YOUTUBE (MP3 / + PLAYLIST UTAMA)</div>
+            <form id="dlSearchForm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input id="dlSearchQuery" class="input" style="flex:1 1 220px;" type="search" placeholder="Ketik judul lagu atau nama penyanyi...">
+              <button type="submit" class="btn btn-primary btn-sm" id="btnDlSearch">Cari Lagu</button>
+            </form>
+            <div id="dlSearchResults" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="card" id="dlMainCard">
+            <div class="card-title" id="dlFormTitle">YOUTUBE TO MP3</div>
+            <p class="hint" id="dlFormSub" style="margin-bottom:10px;">Tempel link YouTube — API Key dikelola aman di dev.savingiki.my.id.</p>
+            <form id="dlConvertForm">
+              <div class="form-grid">
+                <div class="field" style="grid-column:1 / -1;">
+                  <label for="dlUrlInput" id="dlUrlLabel">Tempel Link YouTube *</label>
+                  <input id="dlUrlInput" class="input" type="url" required placeholder="https://youtu.be/... atau https://www.youtube.com/watch?v=...">
+                </div>
+                <div class="field">
+                  <label for="dlApiSelect">Pilih Server API</label>
+                  <select id="dlApiSelect" class="select"><option value="auto">Otomatis (Fallback Berurutan)</option></select>
+                </div>
+                <div class="field" style="justify-content:flex-end;">
+                  <button type="submit" class="btn btn-primary" id="btnDlConvert" style="width:100%;">Ambil Link MP3</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="dlResultWrap"></div>
+
+          <div class="card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <h3 class="card-title" style="font-size:12px;margin:0;">RIWAYAT DOWNLOAD</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm" id="btnDlRefresh">Refresh</button>
+                <button type="button" class="btn btn-danger btn-sm hidden" id="btnDlClearAll">Bersihkan Riwayat</button>
+              </div>
+            </div>
+            <div id="dlHistoryWrap"></div>
+          </div>
+        </section>
       </main>
+    </div>
+  </div>
+
+  <!-- MODAL ADMIN PIN & TAMBAH PLAYLIST -->
+  <div id="tModalBg" class="modal-bg hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="card-title" id="tModalTitle" style="margin:0;font-size:12.5px;">VERIFIKASI ADMIN</h3>
+        <button type="button" class="btn btn-sm btn-icon" id="tModalClose">X</button>
+      </div>
+      <div class="modal-body" id="tModalBody"></div>
+      <div class="modal-foot" id="tModalFoot"></div>
     </div>
   </div>
 
@@ -1071,10 +1248,12 @@
     splitbill: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><path d="M3 1.5H13V14.5L10.5 13L8 14.5L5.5 13L3 14.5V1.5Z" fill="#FFFFFF" stroke="#1A1A2E" stroke-width="1.4"/><path d="M5.5 5H10.5M5.5 8H10.5M5.5 10.8H8.5" stroke="#1A1A2E" stroke-width="1.4"/></svg>',
     ipk: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><path d="M1.5 6.5L8 3L14.5 6.5L8 10L1.5 6.5Z" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.3" stroke-linejoin="round"/><path d="M4 8V11.5C4 12.6 5.8 13.5 8 13.5C10.2 13.5 12 12.6 12 11.5V8" stroke="#1A1A2E" stroke-width="1.3"/></svg>',
     xaucalc: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="1.5" fill="#FFFFFF" stroke="#1A1A2E" stroke-width="1.4"/><path d="M4 11L6.8 8.2L9 9.8L12.2 5.5" stroke="#1A1A2E" stroke-width="1.5" stroke-linecap="square"/><circle cx="12.2" cy="5.5" r="1.2" fill="#5FD673"/></svg>',
-    passgen: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><circle cx="5.5" cy="8.5" r="3.2" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.4"/><path d="M8.7 8.5H14V11H12.2V9.8" stroke="#1A1A2E" stroke-width="1.5" stroke-linecap="square"/></svg>'
+    passgen: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><circle cx="5.5" cy="8.5" r="3.2" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.4"/><path d="M8.7 8.5H14V11H12.2V9.8" stroke="#1A1A2E" stroke-width="1.5" stroke-linecap="square"/></svg>',
+    downloader: '<svg class="px-svg" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#1A1A2E" stroke-width="1.4"/><path d="M8 4.2V9.8M8 9.8L5.4 7.2M8 9.8L10.6 7.2M4.5 11.8H11.5" stroke="#1A1A2E" stroke-width="1.5" stroke-linecap="square"/></svg>'
   };
 
   var TOOLS = [
+    { key: 'downloader', cat: 'media', catLabel: 'ONLINE', title: 'Downloader YT & Sosmed', desc: 'YT MP3/MP4, TikTok, IG, FB, X, Pinterest, AIO, Cari Lagu & Riwayat.', tone: 'tone-blue', kw: 'download downloader yt youtube mp3 mp4 tiktok ig instagram fb facebook x twitter pinterest aio lagu musik riwayat' },
     { key: 'pdf', cat: 'dokumen', catLabel: 'DOKUMEN', title: 'JPG to PDF Scanner', desc: 'Scan foto jadi PDF, putar 360°, filter jernih, & susun halaman drag-drop.', tone: 'tone-yellow', kw: 'pdf scan dokumen foto cetak jpg' },
     { key: 'ttd', cat: 'dokumen', catLabel: 'DOKUMEN', title: 'Tanda Tangan PNG', desc: 'Coret TTD pakai jari/mouse, auto-crop otomatis, hasil latar transparan.', tone: 'tone-mint', kw: 'ttd tanda tangan signature png transparan' },
     { key: 'watermark', cat: 'dokumen', catLabel: 'DOKUMEN', title: 'Watermark KTP Aman', desc: 'Beri cap miring + tanggal otomatis agar foto KTP aman dari penyalahgunaan.', tone: 'tone-peach', kw: 'watermark cap ktp sim aman privasi' },
@@ -1087,6 +1266,7 @@
   ];
 
   var CAT_GROUPS = [
+    { id: 'media', label: 'MEDIA & DOWNLOAD (ONLINE)' },
     { id: 'dokumen', label: 'DOKUMEN & SCAN' },
     { id: 'foto', label: 'FOTO & CETAK' },
     { id: 'hitung', label: 'KALKULATOR & KEUANGAN' },
@@ -1171,6 +1351,7 @@
     if (key === 'ttd') setTimeout(initSigCanvasSize, 40);
     if (key === 'xaucalc') calcXau();
     if (key === 'passgen' && !$('pgOutput').value) genPassword();
+    if (key === 'downloader') dlInit();
     if (location.hash !== '#' + activeTool) {
       try { history.replaceState(null, '', '#' + activeTool); } catch (e) {}
     }
@@ -1646,7 +1827,477 @@
   $('btnPgCopy').addEventListener('click', function() { copyText($('pgOutput').value, 'Password berhasil disalin!'); });
   ['pgLen', 'pgUp', 'pgLow', 'pgNum', 'pgSym'].forEach(function(id) { $(id).addEventListener('input', genPassword); $(id).addEventListener('change', genPassword); });
 
-  /* Restore tool from URL hash (e.g. #pdf) */
+  /* ==================== 10. DOWNLOADER HUB (BEBAS PAKAI + PIN ADMIN UNTUK PLAYLIST) ==================== */
+  var DL_LOGOS = {
+    youtube: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4.5" width="20" height="15" rx="4" fill="#FF3B30" stroke="#1A1A2E" stroke-width="1.8"/><path d="M10 8.8L15.6 12L10 15.2V8.8Z" fill="#FFFFFF"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1A1A2E"/><path d="M14.2 5.5v8.2a2.7 2.7 0 1 1-1.9-2.6V8.6a5.1 5.1 0 1 0 4.3 5V9.3a4.6 4.6 0 0 0 2.6.8V7.6a2.6 2.6 0 0 1-2.6-2.1h-2.4z" fill="#25F4EE"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="#FFB3D9" stroke="#1A1A2E" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="#1A1A2E" stroke-width="2" fill="#FFF"/><circle cx="17.2" cy="6.8" r="1.2" fill="#1A1A2E"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1877F2" stroke="#1A1A2E" stroke-width="1.8"/><path d="M13.4 21v-7.5h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.7-.1-1.5-.2-2.3-.2-2.3 0-3.8 1.4-3.8 3.9v1.9H8v2.8h2.2V21h3.2z" fill="#FFFFFF"/></svg>',
+    twitter: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#1A1A2E"/><path d="M6.8 6.5h2.8l3.1 4.2 3.5-4.2h1.6l-4.4 5.2 4.7 5.8h-2.8l-3.4-4.5-3.8 4.5H6.5l4.6-5.4-4.3-5.6z" fill="#FFFFFF"/></svg>',
+    pinterest: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#E60023" stroke="#1A1A2E" stroke-width="1.8"/><path d="M12.2 6.8c-3.1 0-4.9 2.1-4.9 4.4 0 1.1.6 2.4 1.6 2.8.2.1.3 0 .3-.2l.3-1.1c0-.1 0-.2-.1-.3-.3-.4-.6-1-.6-1.7 0-1.7 1.3-3.1 3.3-3.1 1.8 0 3 1.1 3 2.7 0 2-.9 3.6-2.2 3.6-.7 0-1.2-.6-1.1-1.3.2-.8.6-1.7.6-2.3 0-.5-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-.9 3.8c-.2.9-.1 2.2 0 2.3h.1c.1-.1.9-1.1 1.1-2.1l.4-1.6c.3.5 1 .9 1.8.9 2.4 0 4.1-2.1 4.1-4.9 0-2.6-2.2-4.6-4.9-4.6z" fill="#FFFFFF"/></svg>',
+    link: '<svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" fill="#FFE066" stroke="#1A1A2E" stroke-width="1.8"/><path d="M9.8 14.2a3.2 3.2 0 0 0 4.5 0l2.1-2.1a3.2 3.2 0 0 0-4.5-4.5l-1 1M14.2 9.8a3.2 3.2 0 0 0-4.5 0l-2.1 2.1a3.2 3.2 0 0 0 4.5 4.5l1-1" stroke="#1A1A2E" stroke-width="2" stroke-linecap="round"/></svg>'
+  };
+  var DL_PLATFORMS = [
+    { key: 'ytmp3', kat: 'MP3', label: 'YT MP3', title: 'YOUTUBE TO MP3', sub: 'Cari lagu atau tempel link YouTube — bisa langsung dikirim ke Playlist Musik Utama.', lbl: 'Tempel Link YouTube *', ph: 'https://youtu.be/... atau https://www.youtube.com/watch?v=...', btn: 'Ambil Link MP3', logo: 'youtube', search: true },
+    { key: 'ytmp4', kat: 'MP4', label: 'YT MP4', title: 'YOUTUBE TO MP4', sub: 'Preview thumbnail & judul asli sebelum download video.', lbl: 'Tempel Link Video YouTube *', ph: 'https://youtu.be/...', btn: 'Ambil Video MP4', logo: 'youtube', search: false },
+    { key: 'tiktok', kat: 'TIKTOK', label: 'TikTok', title: 'TIKTOK DOWNLOADER', sub: 'Video No WM atau audio dari link TikTok.', lbl: 'Tempel Link TikTok *', ph: 'https://www.tiktok.com/@user/video/...', btn: 'Ambil Video TikTok', logo: 'tiktok', search: false },
+    { key: 'instagram', kat: 'INSTAGRAM', label: 'Instagram', title: 'INSTAGRAM DOWNLOADER', sub: 'Reels, Post & Carousel slide Instagram.', lbl: 'Tempel Link Instagram *', ph: 'https://www.instagram.com/reel/...', btn: 'Ambil Media IG', logo: 'instagram', search: false },
+    { key: 'facebook', kat: 'FACEBOOK', label: 'Facebook', title: 'FACEBOOK DOWNLOADER', sub: 'Watch & Reels Facebook.', lbl: 'Tempel Link Facebook *', ph: 'https://www.facebook.com/watch/...', btn: 'Ambil Video FB', logo: 'facebook', search: false },
+    { key: 'twitter', kat: 'TWITTER', label: 'X / Twitter', title: 'X / TWITTER DOWNLOADER', sub: 'Video & gambar postingan publik X / Twitter.', lbl: 'Tempel Link X / Twitter *', ph: 'https://x.com/user/status/...', btn: 'Ambil Media X', logo: 'twitter', search: false },
+    { key: 'pinterest', kat: 'PINTEREST', label: 'Pinterest', title: 'PINTEREST DOWNLOADER', sub: 'Pin foto & video Pinterest.', lbl: 'Tempel Link Pinterest *', ph: 'https://pin.it/...', btn: 'Ambil Media Pin', logo: 'pinterest', search: false },
+    { key: 'aio', kat: 'AIO', label: 'Lainnya (AIO)', title: 'ALL-IN-ONE DOWNLOADER', sub: 'Untuk platform lain yang didukung server API.', lbl: 'Tempel Link Sosmed Lainnya *', ph: 'https://...', btn: 'Ambil Link', logo: 'link', search: false }
+  ];
+  var dlState = {
+    inited: false,
+    apiUrl: '',
+    platKey: 'ytmp3',
+    apis: [],
+    riwayat: [],
+    lastResult: null,
+    searchMap: {},
+    rwMap: {},
+    adminToken: ''
+  };
+  try { dlState.apiUrl = localStorage.getItem('kh_tools_api_url') || ''; } catch (e) {}
+  try { dlState.adminToken = sessionStorage.getItem('kh_tools_admin_tok') || ''; } catch (e) {}
+
+  function dlSyncAdminBadge() {
+    var on = !!dlState.adminToken;
+    if ($('dlAdminBadge')) $('dlAdminBadge').classList.toggle('hidden', !on);
+    if ($('btnDlAdminLock')) $('btnDlAdminLock').classList.toggle('hidden', !on);
+  }
+  function dlOpenModal(title, bodyHtml, footHtml, onReady) {
+    $('tModalTitle').textContent = title;
+    $('tModalBody').innerHTML = bodyHtml;
+    $('tModalFoot').innerHTML = footHtml;
+    $('tModalBg').classList.remove('hidden');
+    if (typeof onReady === 'function') onReady();
+  }
+  function dlCloseModal() { $('tModalBg').classList.add('hidden'); }
+  $('tModalClose').addEventListener('click', dlCloseModal);
+  $('tModalBg').addEventListener('click', function(ev) { if (ev.target === $('tModalBg')) dlCloseModal(); });
+
+  function dlCallApi(action, args, onOk, onErr) {
+    if (!dlState.apiUrl) { if (onErr) onErr(new Error('Server API belum terhubung. Klik tombol Server untuk mengisi URL /exec.')); return; }
+    fetch(dlState.apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, args: args || [], token: dlState.adminToken || '' })
+    }).then(function(r) { return r.json(); }).then(function(j) {
+      if (!j || j.ok === false) throw new Error((j && j.error) ? j.error : 'Permintaan gagal.');
+      if (onOk) onOk(j.data);
+    }).catch(function(err) {
+      var msg = (err && err.message) ? err.message : String(err || 'Gagal koneksi server.');
+      if (/Sesi|SESSION|EXPIRED|tidak valid/i.test(msg) && dlState.adminToken) {
+        dlState.adminToken = '';
+        try { sessionStorage.removeItem('kh_tools_admin_tok'); } catch (e) {}
+        dlSyncAdminBadge();
+      }
+      if (onErr) onErr(new Error(msg));
+    });
+  }
+
+  function dlDetectConfig(cb) {
+    var sources = ['https://savingiki.my.id/kotakhub-config.json', 'https://savingiki.vercel.app/kotakhub-config.json'];
+    function next(i) {
+      if (i >= sources.length) { if (cb) cb(''); return; }
+      fetch(sources[i] + '?t=' + Date.now()).then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function(j) {
+        var u = (j && j.webAppUrl) ? String(j.webAppUrl).trim() : '';
+        if (u && /^https:\/\/script\.google\.com\//i.test(u)) { if (cb) cb(u); }
+        else next(i + 1);
+      }).catch(function() { next(i + 1); });
+    }
+    next(0);
+  }
+
+  function dlGetPlat(k) {
+    var low = String(k || '').toLowerCase();
+    for (var i = 0; i < DL_PLATFORMS.length; i++) {
+      if (DL_PLATFORMS[i].key === low || DL_PLATFORMS[i].kat.toLowerCase() === low) return DL_PLATFORMS[i];
+    }
+    return DL_PLATFORMS[0];
+  }
+
+  function dlRenderPlatforms() {
+    var pm = dlGetPlat(dlState.platKey);
+    var html = '';
+    for (var i = 0; i < DL_PLATFORMS.length; i++) {
+      var p = DL_PLATFORMS[i];
+      html += '<button type="button" class="dl-plat-pill' + (p.key === pm.key ? ' active' : '') + '" data-dl-plat="' + p.key + '">' + (DL_LOGOS[p.logo] || '') + '<span>' + esc(p.label) + '</span></button>';
+    }
+    $('dlPlatRow').innerHTML = html;
+    $('dlYtSearchBox').classList.toggle('hidden', !pm.search);
+    $('dlFormTitle').textContent = pm.title;
+    $('dlFormSub').textContent = pm.sub;
+    $('dlUrlLabel').textContent = pm.lbl;
+    $('dlUrlInput').placeholder = pm.ph;
+    $('btnDlConvert').textContent = pm.btn;
+    var sel = $('dlApiSelect');
+    var opts = '<option value="auto">Otomatis (Fallback Berurutan)</option>';
+    for (var ai = 0; ai < dlState.apis.length; ai++) {
+      var a = dlState.apis[ai];
+      if (a.kategori === pm.kat) opts += '<option value="' + esc(a.id) + '">' + esc(a.nama) + '</option>';
+    }
+    sel.innerHTML = opts;
+  }
+
+  function dlSafeUrl(u) {
+    var s = String(u || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function dlRenderResult() {
+    var wrap = $('dlResultWrap');
+    var r = dlState.lastResult;
+    if (!r || !r.link) { wrap.innerHTML = ''; return; }
+    var isMp3 = r.kategori === 'MP3';
+    var thumb = dlSafeUrl(r.thumbnail);
+    var medias = Array.isArray(r.medias) ? r.medias : [];
+    var btns = '';
+    if (medias.length > 1) {
+      btns = '<div class="dl-media-grid">';
+      for (var i = 0; i < Math.min(8, medias.length); i++) {
+        var md = medias[i]; if (!md || !dlSafeUrl(md.url)) continue;
+        btns += '<button type="button" class="btn ' + (md.isAudio ? 'btn-mint' : 'btn-primary') + ' btn-sm" data-dl-fetch="' + esc(dlSafeUrl(md.url)) + '" data-dl-title="' + esc(r.title) + '" data-dl-ext="' + esc(md.isAudio ? 'MP3' : (md.ext || r.kategori)) + '">' + esc(md.label || ('File ' + (i + 1))) + '</button>';
+      }
+      btns += '</div>';
+    } else {
+      btns = '<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px;">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-dl-fetch="' + esc(dlSafeUrl(r.link)) + '" data-dl-title="' + esc(r.title) + '" data-dl-ext="' + esc(r.kategori) + '">Download ' + esc(r.kategori) + '</button>' +
+        '<a class="btn btn-sm" href="' + esc(dlSafeUrl(r.link)) + '" target="_blank" rel="noopener noreferrer">Buka &#8599;</a>' +
+        (isMp3 ? '<button type="button" class="btn btn-mint btn-sm" id="btnDlResToPl">+ Playlist Utama (Admin)</button>' : '') +
+        '<button type="button" class="btn btn-sm" data-dl-copy="' + esc(r.link) + '">Salin Link</button>' +
+      '</div>';
+    }
+    wrap.innerHTML =
+      '<div class="dl-res-box">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="badge badge-pixel badge-mint">SIAP</span><span class="badge badge-yellow">' + esc(r.kategori) + '</span><span class="badge">via ' + esc(r.provider) + '</span></div>' +
+          '<button type="button" class="btn btn-sm btn-icon" id="btnDlCloseRes">X</button>' +
+        '</div>' +
+        '<div class="dl-res-body">' +
+          (thumb ? '<img class="dl-res-thumb" src="' + esc(thumb) + '" alt="" loading="lazy">' : '') +
+          '<div style="min-width:0;flex:1 1 200px;">' +
+            '<div style="font-weight:800;font-size:14.5px;line-height:1.35;word-break:break-word;">' + esc(r.title) + '</div>' +
+            (r.author ? '<div class="hint" style="margin-top:2px;">' + esc(r.author) + '</div>' : '') +
+            btns +
+            (medias.length > 1 && isMp3 ? '<div style="margin-top:8px;"><button type="button" class="btn btn-mint btn-sm" id="btnDlResToPl">+ Playlist Utama (Admin)</button></div>' : '') +
+          '</div>' +
+        '</div>' +
+        (r.ipLocked ? '<div class="dl-warn">Catatan: Link sumber terkunci IP server (rawan 403). Coba varian lain bila gagal diunduh.</div>' : '') +
+      '</div>';
+    if ($('btnDlCloseRes')) $('btnDlCloseRes').addEventListener('click', function() { dlState.lastResult = null; dlRenderResult(); });
+    if ($('btnDlResToPl')) $('btnDlResToPl').addEventListener('click', function() { dlOpenAddToPlaylist({ historyId: r.historyId || '', downloadUrl: r.link, judul: r.title, artis: r.author || '' }); });
+  }
+
+  function dlRenderHistory() {
+    var box = $('dlHistoryWrap');
+    var list = dlState.riwayat || [];
+    dlState.rwMap = {};
+    if ($('btnDlClearAll')) $('btnDlClearAll').classList.toggle('hidden', list.length === 0);
+    if (!list.length) { box.innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA RIWAYAT</div><div class="hint">Hasil konversi dari semua platform akan tersimpan rapi di sini.</div></div>'; return; }
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var rw = list[i]; dlState.rwMap[rw.id] = rw;
+      var pm = dlGetPlat(rw.kategori);
+      html +=
+        '<div class="dl-hist-row">' +
+          '<div style="display:flex;gap:9px;align-items:flex-start;min-width:0;flex:1 1 200px;">' +
+            '<span style="width:22px;height:22px;flex-shrink:0;margin-top:2px;">' + (DL_LOGOS[pm.logo] || DL_LOGOS.link) + '</span>' +
+            '<div style="min-width:0;flex:1;">' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:3px;"><span class="badge badge-yellow badge-pixel">' + esc(rw.kategori) + '</span><span class="badge">' + esc(rw.provider) + '</span>' + (rw.addedToPlaylist ? '<span class="badge badge-mint">DI PLAYLIST</span>' : '') + '</div>' +
+              '<div style="font-weight:800;font-size:13px;word-break:break-word;">' + esc(rw.judul) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-mint btn-sm" data-dl-fetch="' + esc(dlSafeUrl(rw.downloadUrl)) + '" data-dl-title="' + esc(rw.judul) + '" data-dl-ext="' + esc(rw.kategori) + '">Download</button>' +
+            (rw.kategori === 'MP3' ? '<button type="button" class="btn btn-blue btn-sm" data-dl-rw-pl="' + esc(rw.id) + '">+ Playlist</button>' : '') +
+            '<button type="button" class="btn btn-danger btn-sm btn-icon" data-dl-rw-del="' + esc(rw.id) + '" title="Hapus (Admin)">X</button>' +
+          '</div>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  function dlLoadOverview(showErr) {
+    var bd = $('dlConnBadge');
+    if (!dlState.apiUrl) {
+      if (bd) { bd.className = 'badge badge-peach'; bd.textContent = 'Belum Terhubung'; }
+      $('dlServerCfgBox').classList.remove('hidden');
+      return;
+    }
+    if (bd) { bd.className = 'badge badge-blue'; bd.textContent = 'Memuat...'; }
+    dlCallApi('publicToolsGetDownloader', [], function(res) {
+      dlState.apis = Array.isArray(res.apis) ? res.apis : [];
+      dlState.riwayat = Array.isArray(res.riwayat) ? res.riwayat : [];
+      if (bd) { bd.className = 'badge badge-mint'; bd.textContent = 'Terhubung (' + dlState.apis.length + ' API)'; }
+      dlRenderPlatforms();
+      dlRenderHistory();
+    }, function(err) {
+      if (bd) { bd.className = 'badge badge-peach'; bd.textContent = 'Gagal Koneksi'; }
+      if (showErr) showToast(err.message, 'error');
+    });
+  }
+
+  function dlInit() {
+    dlSyncAdminBadge();
+    dlRenderPlatforms();
+    if ($('dlApiUrlInput')) $('dlApiUrlInput').value = dlState.apiUrl || '';
+    if (dlState.inited) { dlLoadOverview(false); return; }
+    dlState.inited = true;
+    if (dlState.apiUrl) {
+      dlLoadOverview(false);
+    } else {
+      dlDetectConfig(function(url) {
+        if (url) {
+          dlState.apiUrl = url;
+          try { localStorage.setItem('kh_tools_api_url', url); } catch (e) {}
+          if ($('dlApiUrlInput')) $('dlApiUrlInput').value = url;
+          dlLoadOverview(false);
+        } else {
+          dlLoadOverview(false);
+        }
+      });
+    }
+  }
+
+  function dlRequireAdmin(onReady) {
+    if (dlState.adminToken) { onReady(dlState.adminToken); return; }
+    var body =
+      '<form id="dlAdmPinForm"><div class="field">' +
+        '<label for="dlAdmPinInput">Masukkan PIN Admin KotakHub</label>' +
+        '<input id="dlAdmPinInput" class="input mono" type="password" inputmode="numeric" maxlength="10" required autocomplete="off" placeholder="PIN Admin">' +
+        '<p class="hint" style="margin-top:6px;">Hanya <strong>PIN Admin</strong> yang bisa menambahkan lagu ke Playlist Utama atau menghapus riwayat.</p>' +
+      '</div></form>';
+    var foot = '<button type="button" class="btn btn-sm" id="dlAdmCancel">Batal</button><button type="submit" form="dlAdmPinForm" class="btn btn-primary btn-sm" id="dlAdmGo">Verifikasi Admin</button>';
+    dlOpenModal('VERIFIKASI PIN ADMIN', body, foot, function() {
+      $('dlAdmCancel').addEventListener('click', dlCloseModal);
+      if ($('dlAdmPinInput')) $('dlAdmPinInput').focus();
+      $('dlAdmPinForm').addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        var pin = $('dlAdmPinInput').value.trim(); if (!pin) return;
+        var btn = $('dlAdmGo'); btn.disabled = true; btn.textContent = 'Memeriksa...';
+        dlCallApi('loginWithPin', [pin, 'KotakHub Tools (Admin)'], function(res) {
+          btn.disabled = false; btn.textContent = 'Verifikasi Admin';
+          if (!res || res.role !== 'admin') {
+            showToast('Akses ditolak! Khusus PIN Admin.', 'error');
+            return;
+          }
+          dlState.adminToken = res.token;
+          try { sessionStorage.setItem('kh_tools_admin_tok', res.token); } catch (e) {}
+          dlSyncAdminBadge();
+          dlCloseModal();
+          showToast('Admin terverifikasi!', 'ok');
+          onReady(res.token);
+        }, function(err) {
+          btn.disabled = false; btn.textContent = 'Verifikasi Admin';
+          showToast(err.message, 'error');
+        });
+      });
+    });
+  }
+
+  function dlOpenAddToPlaylist(item) {
+    if (!item || !item.downloadUrl) return;
+    dlRequireAdmin(function(admTok) {
+      dlOpenModal('TAMBAH KE PLAYLIST UTAMA', '<div class="dl-prog" style="margin:0;"><span class="t-spin"></span><span>Memuat daftar folder playlist...</span></div>', '<button type="button" class="btn btn-sm" id="dtpTmpClose">Tutup</button>', function() {
+        $('dtpTmpClose').addEventListener('click', dlCloseModal);
+      });
+      dlCallApi('listFolderPlaylist', [admTok], function(res) {
+        var folders = (res && Array.isArray(res.items)) ? res.items : (Array.isArray(res) ? res : []);
+        var pickHtml = folders.length
+          ? folders.map(function(f) { return '<label class="pl-pick-item"><input type="checkbox" class="dtp-fld-cb" value="' + esc(f.id) + '"><span>' + esc(f.namaFolder || f.nama || 'Folder') + '</span></label>'; }).join('')
+          : '<div class="hint">Belum ada folder playlist (lagu tetap masuk ke daftar utama).</div>';
+        var body =
+          '<form id="dtpForm"><div class="form-grid">' +
+            '<div class="field" style="grid-column:1 / -1;"><label for="dtpJudul">Judul Lagu *</label><input id="dtpJudul" class="input" required value="' + esc(item.judul || 'Lagu Download') + '"></div>' +
+            '<div class="field"><label for="dtpArtis">Artis / Channel</label><input id="dtpArtis" class="input" value="' + esc(item.artis || '') + '"></div>' +
+            '<div class="field"><label for="dtpMood">Mood / Kategori (Opsional)</label><input id="dtpMood" class="input" placeholder="Contoh: Santai, Semangat"></div>' +
+            '<div class="field" style="grid-column:1 / -1;"><label>Masukkan ke Folder Playlist (Bisa lebih dari 1)</label><div class="pl-pick-list">' + pickHtml + '</div></div>' +
+            '<div class="field" style="grid-column:1 / -1;"><label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;"><input id="dtpPin" type="checkbox"><span>Sematkan (Pin) di paling atas</span></label></div>' +
+          '</div></form>';
+        var foot = '<button type="button" class="btn btn-sm" id="dtpCancel">Batal</button><button type="submit" form="dtpForm" class="btn btn-mint btn-sm" id="dtpSave">Simpan ke Playlist Utama</button>';
+        dlOpenModal('TAMBAH KE PLAYLIST UTAMA', body, foot, function() {
+          $('dtpCancel').addEventListener('click', dlCloseModal);
+          $('dtpForm').addEventListener('submit', function(ev) {
+            ev.preventDefault();
+            var fIds = [];
+            document.querySelectorAll('.dtp-fld-cb:checked').forEach(function(cb) { fIds.push(cb.value); });
+            var btn = $('dtpSave'); btn.disabled = true; btn.textContent = 'Menyimpan ke Drive...';
+            dlCallApi('saveDownloaderMp3ToPlaylist', [admTok, {
+              historyId: item.historyId || '',
+              downloadUrl: item.downloadUrl,
+              judul: $('dtpJudul').value.trim(),
+              artis: $('dtpArtis').value.trim(),
+              kategoriMood: $('dtpMood').value.trim(),
+              folderIds: fIds,
+              isPinned: $('dtpPin').checked
+            }], function(sr) {
+              btn.disabled = false; dlCloseModal();
+              showToast((sr && sr.message) ? sr.message : 'Lagu masuk ke Playlist Utama!', 'ok');
+              dlLoadOverview(false);
+            }, function(err) {
+              btn.disabled = false; btn.textContent = 'Simpan ke Playlist Utama';
+              showToast(err.message, 'error');
+            });
+          });
+        });
+      }, function(err) {
+        dlCloseModal();
+        showToast(err.message, 'error');
+      });
+    });
+  }
+
+  function dlDoDirectFetch(url, title, extHint, btnEl) {
+    var u = dlSafeUrl(url); if (!u) return;
+    if (!/^https:\/\//i.test(u)) { window.open(u, '_blank', 'noopener'); return; }
+    var oldTxt = btnEl ? btnEl.textContent : '';
+    if (btnEl) { btnEl.disabled = true; btnEl.textContent = 'Mengunduh...'; }
+    dlCallApi('publicToolsFetchFile', [u], function(res) {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldTxt; }
+      if (!res || !res.data) { showToast('File kosong.', 'error'); return; }
+      try {
+        var mime = res.type || 'application/octet-stream';
+        var bin = atob(String(res.data).replace(/\s+/g, '')), arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        var blob = new Blob([arr], { type: mime });
+        var ext = /mpeg|mp3/i.test(mime) ? '.mp3' : (/mp4/i.test(mime) ? '.mp4' : (/m4a/i.test(mime) ? '.m4a' : (/jpeg|jpg/i.test(mime) ? '.jpg' : (/png/i.test(mime) ? '.png' : (/webp/i.test(mime) ? '.webp' : '')))));
+        if (!ext) { var eh = String(extHint || '').toUpperCase(); ext = (eh === 'MP3' || eh === 'AUDIO') ? '.mp3' : '.mp4'; }
+        var fn = String(title || 'kotakhub-download').replace(/[\\/:*?"<>|\r\n]+/g, ' ').trim().slice(0, 64) || 'download';
+        if (fn.toLowerCase().slice(-ext.length) !== ext) fn += ext;
+        var obj = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = obj; a.download = fn; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function() { URL.revokeObjectURL(obj); }, 4000);
+        showToast('Download dimulai: ' + fn, 'ok');
+      } catch (e) { showToast('Gagal simpan file di browser.', 'error'); }
+    }, function(err) {
+      if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldTxt; }
+      showToast(err.message + ' Coba tombol Buka.', 'error');
+    });
+  }
+
+  function dlDoConvert(url, kat, apiId, onDone) {
+    var wrap = $('dlResultWrap');
+    var btn = $('btnDlConvert'); btn.disabled = true; btn.textContent = 'Memproses...';
+    wrap.innerHTML = '<div class="dl-prog"><span class="t-spin"></span><span>Memproses link ' + esc(kat) + ' via server aman...</span></div>';
+    dlCallApi('publicToolsConvertUrl', [{ url: url, kategori: kat, platform: dlState.platKey, apiId: apiId || 'auto' }], function(res) {
+      btn.disabled = false; btn.textContent = dlGetPlat(dlState.platKey).btn;
+      dlState.lastResult = res; dlRenderResult();
+      showToast('Berhasil lewat ' + (res.provider || 'API') + '!', 'ok');
+      dlLoadOverview(false);
+      if (typeof onDone === 'function') onDone(res);
+    }, function(err) {
+      btn.disabled = false; btn.textContent = dlGetPlat(dlState.platKey).btn;
+      wrap.innerHTML = '<div class="dl-warn">' + esc(err.message) + '</div>';
+      showToast(err.message, 'error');
+    });
+  }
+
+  $('dlPlatRow').addEventListener('click', function(ev) {
+    var b = ev.target.closest('[data-dl-plat]'); if (!b) return;
+    dlState.platKey = b.getAttribute('data-dl-plat') || 'ytmp3';
+    dlState.lastResult = null; dlRenderResult(); dlRenderPlatforms();
+  });
+  $('btnDlServerCfg').addEventListener('click', function() { $('dlServerCfgBox').classList.toggle('hidden'); });
+  $('btnDlAutoCfg').addEventListener('click', function() {
+    var b = this; b.disabled = true; b.textContent = 'Mencari...';
+    dlDetectConfig(function(u) {
+      b.disabled = false; b.textContent = 'Deteksi Otomatis';
+      if (!u) { showToast('Config otomatis tidak ditemukan. Tempel URL /exec manual.', 'error'); return; }
+      $('dlApiUrlInput').value = u; dlState.apiUrl = u;
+      try { localStorage.setItem('kh_tools_api_url', u); } catch (e) {}
+      $('dlServerCfgBox').classList.add('hidden');
+      dlLoadOverview(true);
+    });
+  });
+  $('btnDlSaveCfg').addEventListener('click', function() {
+    var u = $('dlApiUrlInput').value.trim();
+    if (!/^https:\/\/script\.google\.com\//i.test(u)) { showToast('URL harus berawalan https://script.google.com/', 'error'); return; }
+    dlState.apiUrl = u;
+    try { localStorage.setItem('kh_tools_api_url', u); } catch (e) {}
+    $('dlServerCfgBox').classList.add('hidden');
+    dlLoadOverview(true);
+  });
+  $('btnDlAdminLock').addEventListener('click', function() {
+    dlState.adminToken = '';
+    try { sessionStorage.removeItem('kh_tools_admin_tok'); } catch (e) {}
+    dlSyncAdminBadge(); showToast('Sesi Admin dikunci kembali.', 'ok');
+  });
+  $('btnDlRefresh').addEventListener('click', function() { dlLoadOverview(true); });
+  $('dlSearchForm').addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var q = $('dlSearchQuery').value.trim(); if (!q) return;
+    var box = $('dlSearchResults'), btn = $('btnDlSearch');
+    btn.disabled = true; btn.textContent = 'Mencari...';
+    box.innerHTML = '<div class="dl-prog" style="margin:0;"><span class="t-spin"></span><span>Mencari "' + esc(q) + '" di YouTube...</span></div>';
+    dlCallApi('publicToolsSearchYoutube', [q], function(res) {
+      btn.disabled = false; btn.textContent = 'Cari Lagu';
+      var items = (res && Array.isArray(res.items)) ? res.items : [];
+      dlState.searchMap = {};
+      if (!items.length) { box.innerHTML = '<div class="hint">Tidak ada hasil untuk kata kunci itu.</div>'; return; }
+      box.innerHTML = items.map(function(it) {
+        dlState.searchMap[it.id] = it;
+        return '<div class="dl-sr-row">' +
+          '<img class="dl-sr-thumb" src="' + esc(dlSafeUrl(it.thumbnail)) + '" alt="" loading="lazy">' +
+          '<div style="min-width:0;flex:1 1 170px;"><div style="font-weight:800;font-size:13px;">' + esc(it.title) + '</div><div class="hint" style="font-size:11.5px;">' + esc(it.channel || 'YouTube') + (it.duration ? (' &middot; ' + esc(it.duration)) : '') + '</div></div>' +
+          '<div style="display:flex;gap:5px;flex-wrap:wrap;"><button type="button" class="btn btn-mint btn-sm" data-dl-sr-mp3="' + esc(it.id) + '">MP3</button><button type="button" class="btn btn-blue btn-sm" data-dl-sr-pl="' + esc(it.id) + '">+ Playlist</button></div>' +
+        '</div>';
+      }).join('');
+    }, function(err) {
+      btn.disabled = false; btn.textContent = 'Cari Lagu';
+      box.innerHTML = '<div class="dl-warn" style="margin:0;">' + esc(err.message) + '</div>';
+    });
+  });
+  $('dlConvertForm').addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var u = $('dlUrlInput').value.trim(); if (!u) return;
+    dlDoConvert(u, dlGetPlat(dlState.platKey).kat, $('dlApiSelect').value || 'auto');
+  });
+  $('panel-downloader').addEventListener('click', function(ev) {
+    var fBtn = ev.target.closest('[data-dl-fetch]');
+    if (fBtn) { dlDoDirectFetch(fBtn.getAttribute('data-dl-fetch'), fBtn.getAttribute('data-dl-title'), fBtn.getAttribute('data-dl-ext'), fBtn); return; }
+    var cBtn = ev.target.closest('[data-dl-copy]');
+    if (cBtn) { copyText(cBtn.getAttribute('data-dl-copy'), 'Link berhasil disalin!'); return; }
+    var srMp3 = ev.target.closest('[data-dl-sr-mp3]');
+    if (srMp3) { var s1 = dlState.searchMap[srMp3.getAttribute('data-dl-sr-mp3')]; if (s1) { $('dlUrlInput').value = s1.url; dlDoConvert(s1.url, 'MP3', 'auto'); } return; }
+    var srPl = ev.target.closest('[data-dl-sr-pl]');
+    if (srPl) {
+      var s2 = dlState.searchMap[srPl.getAttribute('data-dl-sr-pl')]; if (!s2) return;
+      dlRequireAdmin(function() {
+        dlDoConvert(s2.url, 'MP3', 'auto', function(res) {
+          dlOpenAddToPlaylist({ historyId: res.historyId || '', downloadUrl: res.link, judul: res.title || s2.title, artis: res.author || s2.channel || '' });
+        });
+      });
+      return;
+    }
+    var rwPl = ev.target.closest('[data-dl-rw-pl]');
+    if (rwPl) { var rw = dlState.rwMap[rwPl.getAttribute('data-dl-rw-pl')]; if (rw) dlOpenAddToPlaylist({ historyId: rw.id, downloadUrl: rw.downloadUrl, judul: rw.judul }); return; }
+    var rwDel = ev.target.closest('[data-dl-rw-del]');
+    if (rwDel) {
+      var rid = rwDel.getAttribute('data-dl-rw-del');
+      dlRequireAdmin(function(admTok) {
+        dlCallApi('deleteRiwayatDownloader', [admTok, rid], function() { showToast('Riwayat dihapus.', 'ok'); dlLoadOverview(false); }, function(err) { showToast(err.message, 'error'); });
+      });
+      return;
+    }
+  });
+  $('btnDlClearAll').addEventListener('click', function() {
+    dlRequireAdmin(function(admTok) {
+      dlOpenModal('BERSIHKAN SEMUA RIWAYAT', '<p class="hint" style="font-size:13px;">Hapus seluruh riwayat download dari Google Sheets?</p>', '<button type="button" class="btn btn-sm" id="dcaNo">Batal</button><button type="button" class="btn btn-danger btn-sm" id="dcaYes">Ya, Bersihkan</button>', function() {
+        $('dcaNo').addEventListener('click', dlCloseModal);
+        $('dcaYes').addEventListener('click', function() {
+          var b = this; b.disabled = true; b.textContent = 'Menghapus...';
+          dlCallApi('clearAllRiwayatDownloader', [admTok], function() { dlCloseModal(); showToast('Semua riwayat dibersihkan!', 'ok'); dlLoadOverview(false); }, function(err) { b.disabled = false; b.textContent = 'Ya, Bersihkan'; showToast(err.message, 'error'); });
+        });
+      });
+    });
+  });
+
+  /* Restore tool from URL hash (e.g. #pdf, #downloader) */
   var initHash = (location.hash || '').replace('#', '').trim();
   if (initHash && TOOLS.some(function(t) { return t.key === initHash; })) {
     openTool(initHash);
