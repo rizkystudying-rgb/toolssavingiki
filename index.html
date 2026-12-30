@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
   <meta name="theme-color" content="#FFE066">
-  <title>KotakHub Tools — Alat Offline PDF, Foto &amp; TTD</title>
+  <title>KotakHub Tools — 9 Alat Offline Privat &amp; Cepat</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='7' fill='%23FFFDF5' stroke='%231A1A2E' stroke-width='3'/%3E%3Crect x='6' y='6' width='9' height='9' rx='2' fill='%23FFE066' stroke='%231A1A2E' stroke-width='2'/%3E%3Crect x='17' y='6' width='9' height='9' rx='2' fill='%238CE99A' stroke='%231A1A2E' stroke-width='2'/%3E%3Crect x='6' y='17' width='9' height='9' rx='2' fill='%239AD3FF' stroke='%231A1A2E' stroke-width='2'/%3E%3Crect x='17' y='17' width='9' height='9' rx='2' fill='%23FFB3B3' stroke='%231A1A2E' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,8 +25,9 @@
     --mint-strong: #5FD673;
     --lilac: #D0BFFF;
     --peach: #FFB3B3;
-    --peach-strong: #FF8787;
     --cream: #FFF3BF;
+    --aqua: #8CE8F0;
+    --pink: #FFB3D9;
     --border: 2.5px solid var(--ink);
     --border-lg: 3px solid var(--ink);
     --shadow-sm: 2px 2px 0 var(--ink);
@@ -36,20 +37,43 @@
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   }
+  :root[data-theme="dark"] {
+    --ink: #EBF0FF;
+    --ink-soft: #C2CBE3;
+    --ink-muted: #8C97B8;
+    --canvas: #121524;
+    --surface: #1B2036;
+    --surface-alt: #242A45;
+    --blue: #2F5B88;
+    --blue-strong: #3E73AB;
+    --yellow: #8A6F18;
+    --yellow-strong: #A6861E;
+    --mint: #24683A;
+    --mint-strong: #2F854B;
+    --lilac: #4B3D7A;
+    --peach: #7F353B;
+    --cream: #5E5020;
+    --aqua: #20636E;
+    --pink: #7A385C;
+    --border: 2.5px solid #3C466D;
+    --border-lg: 3px solid #4A5785;
+    --shadow-sm: 2px 2px 0 #090B14;
+    --shadow: 4px 4px 0 #090B14;
+  }
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.45;
+    margin: 0; padding: 0; min-height: 100%;
+    color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 1.45;
     background-color: var(--canvas);
     background-image:
       linear-gradient(to right, rgba(26, 26, 46, 0.055) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(26, 26, 46, 0.055) 1px, transparent 1px);
     background-size: 24px 24px;
+  }
+  :root[data-theme="dark"] body {
+    background-image:
+      linear-gradient(to right, rgba(235, 240, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(235, 240, 255, 0.045) 1px, transparent 1px);
   }
   .hidden { display: none !important; }
   .mono { font-family: var(--font-mono); }
@@ -59,71 +83,72 @@
   .tone-lilac { background: var(--lilac); }
   .tone-peach { background: var(--peach); }
   .tone-cream { background: var(--cream); }
+  .tone-aqua { background: var(--aqua); }
+  .tone-pink { background: var(--pink); }
 
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: rgba(255, 253, 245, 0.96);
-    backdrop-filter: blur(6px);
-    border-bottom: var(--border-lg);
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255, 253, 245, 0.96); backdrop-filter: blur(6px);
+    border-bottom: var(--border-lg); padding: 10px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
+  :root[data-theme="dark"] .topbar { background: rgba(18, 21, 36, 0.95); }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-ico {
-    width: 38px; height: 38px;
-    border: var(--border); border-radius: 7px;
+    width: 38px; height: 38px; border: var(--border); border-radius: 7px;
     background: var(--yellow); box-shadow: var(--shadow-sm);
     display: flex; align-items: center; justify-content: center;
   }
   .brand-title { font-family: var(--font-pixel); font-size: 14px; margin: 0; line-height: 1.25; }
   .brand-sub { font-size: 11px; font-weight: 700; color: var(--ink-muted); margin: 2px 0 0; }
 
-  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 16px 48px; }
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 18px 16px 56px; }
 
-  .tab-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
+  .cat-lbl {
+    font-family: var(--font-pixel); font-size: 9.5px; color: var(--ink-muted);
+    letter-spacing: 0.5px; margin: 0 0 6px 2px;
+  }
+  .tab-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px;
+  }
+  .tab-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 820px) {
+    .tab-grid, .tab-grid.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 500px) {
+    .tab-grid, .tab-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .tab-btn {
-    border: var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font-family: var(--font-pixel);
-    font-size: 11px;
-    padding: 10px 14px;
-    cursor: pointer;
-    box-shadow: var(--shadow-sm);
+    border: var(--border); border-radius: var(--radius);
+    background: var(--surface); color: var(--ink);
+    font-family: var(--font-sans); font-size: 12px; font-weight: 800;
+    padding: 10px 8px; cursor: pointer; box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
     transition: transform 0.12s ease, background-color 0.14s ease, box-shadow 0.12s ease;
   }
   .tab-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
-  .tab-btn.active { background: var(--yellow); box-shadow: var(--shadow); }
+  .tab-btn.active { box-shadow: var(--shadow); }
+  .tab-btn.active[data-tab="pdf"] { background: var(--yellow); }
   .tab-btn.active[data-tab="compress"] { background: var(--blue); }
   .tab-btn.active[data-tab="ttd"] { background: var(--mint); }
+  .tab-btn.active[data-tab="watermark"] { background: var(--peach); }
+  .tab-btn.active[data-tab="pasfoto"] { background: var(--pink); }
+  .tab-btn.active[data-tab="splitbill"] { background: var(--aqua); }
+  .tab-btn.active[data-tab="ipk"] { background: var(--lilac); }
+  .tab-btn.active[data-tab="xaucalc"] { background: var(--cream); }
+  .tab-btn.active[data-tab="passgen"] { background: var(--mint); }
+  .tab-btn .t-ico { font-size: 18px; line-height: 1; }
 
   .card {
-    background: var(--surface);
-    border: var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 16px;
-    margin-bottom: 14px;
+    background: var(--surface); border: var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 16px; margin-bottom: 14px;
   }
   .card-title { font-family: var(--font-pixel); font-size: 13px; margin: 0 0 4px; line-height: 1.35; }
   .hint { font-size: 12px; color: var(--ink-soft); margin: 0; font-weight: 600; }
 
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 9px 13px;
-    border: var(--border); border-radius: 7px;
+    padding: 9px 13px; border: var(--border); border-radius: 7px;
     background: var(--surface); color: var(--ink);
     font-family: var(--font-sans); font-weight: 800; font-size: 12.5px; line-height: 1.1;
     cursor: pointer; box-shadow: var(--shadow-sm); text-decoration: none; white-space: nowrap;
@@ -148,39 +173,42 @@
   .badge-mint { background: var(--mint); }
   .badge-yellow { background: var(--yellow); }
   .badge-blue { background: var(--blue); }
+  .badge-peach { background: var(--peach); }
 
   .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+  .form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 680px) { .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; } }
   .field { display: flex; flex-direction: column; gap: 5px; }
   .field label { font-size: 12px; font-weight: 800; }
   .input, .select {
     width: 100%; border: var(--border); border-radius: 7px;
     background: var(--surface); color: var(--ink);
     font-family: var(--font-sans); font-size: 13.5px; font-weight: 700;
-    padding: 9px 11px; box-shadow: 2px 2px 0 rgba(26, 26, 46, 0.14);
+    padding: 9px 11px; box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.14);
   }
+  .kpi-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  @media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+  .kpi-card {
+    border: var(--border); border-radius: 8px; padding: 12px; box-shadow: var(--shadow-sm);
+  }
+  .kpi-lbl { font-size: 11px; font-weight: 800; color: var(--ink-soft); text-transform: uppercase; }
+  .kpi-val { font-family: var(--font-mono); font-size: 19px; font-weight: 800; margin-top: 3px; word-break: break-word; }
 
   .dropzone {
-    border: 2.5px dashed var(--ink);
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.78);
-    padding: 20px 14px;
-    text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 9px;
-    margin-top: 12px;
+    border: 2.5px dashed var(--ink); border-radius: 8px;
+    background: rgba(255, 255, 255, 0.72); padding: 18px 14px; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px;
   }
+  :root[data-theme="dark"] .dropzone { background: rgba(27, 32, 54, 0.7); }
   .dropzone.is-drag { background: var(--cream); border-style: solid; }
 
   .empty-box {
-    border: 2.5px dashed rgba(26, 26, 46, 0.35);
-    border-radius: 8px;
-    padding: 28px 16px;
-    text-align: center;
-    background: rgba(255, 255, 255, 0.6);
+    border: 2.5px dashed rgba(26, 26, 46, 0.35); border-radius: 8px;
+    padding: 26px 16px; text-align: center; background: rgba(255, 255, 255, 0.55);
   }
+  :root[data-theme="dark"] .empty-box { border-color: rgba(235, 240, 255, 0.25); background: rgba(27, 32, 54, 0.6); }
   .empty-title { font-family: var(--font-pixel); font-size: 12px; margin-bottom: 4px; }
 
-  /* JPG to PDF Grid */
   .j2p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 960px) { .j2p-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .j2p-grid { grid-template-columns: 1fr; } }
@@ -189,12 +217,11 @@
     box-shadow: var(--shadow); padding: 10px;
     display: flex; flex-direction: column; gap: 8px;
     cursor: grab; user-select: none; -webkit-user-select: none;
-    transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
   }
   .j2p-card button, .j2p-card input, .j2p-card select { cursor: pointer; }
   .j2p-card input[type="range"] { touch-action: pan-x; }
   .j2p-card.j2p-dragging { opacity: 0.32; border-style: dashed; transform: scale(0.96); }
-  .j2p-card.j2p-drop-over { outline: 3px dashed var(--blue-strong); outline-offset: 2px; background: #EEF8FF; }
+  .j2p-card.j2p-drop-over { outline: 3px dashed var(--blue-strong); outline-offset: 2px; }
   .j2p-drag-ghost {
     position: fixed; top: 0; left: 0; z-index: 200; pointer-events: none;
     opacity: 0.94; box-shadow: 8px 8px 0 var(--ink); transform: rotate(1.5deg) scale(1.02); margin: 0 !important;
@@ -202,60 +229,55 @@
   .j2p-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .j2p-num-badge {
     display: inline-flex; align-items: center; justify-content: center;
-    min-width: 30px; height: 30px; padding: 0 7px;
-    border: var(--border); border-radius: 6px; background: var(--yellow);
-    font-family: var(--font-pixel); font-size: 13px; box-shadow: 2px 2px 0 var(--ink);
+    min-width: 30px; height: 30px; padding: 0 7px; border: var(--border); border-radius: 6px;
+    background: var(--yellow); font-family: var(--font-pixel); font-size: 13px; box-shadow: 2px 2px 0 var(--ink);
     touch-action: none; cursor: grab;
   }
   .j2p-drag-grip { color: var(--ink-muted); font-weight: 900; letter-spacing: -1px; font-size: 13px; margin-right: 2px; }
   .j2p-preview-wrap {
-    width: 100%; aspect-ratio: 4 / 3;
-    border: 2px solid var(--ink); border-radius: 6px;
+    width: 100%; aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: 6px;
     background: repeating-conic-gradient(#EFECE0 0% 25%, #FFFFFF 0% 50%) 50% / 14px 14px;
     display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px;
     touch-action: none; cursor: grab;
   }
-  .j2p-preview-wrap img {
-    max-width: 100%; max-height: 100%; object-fit: contain; display: block;
-    background: #FFF; pointer-events: none; -webkit-user-drag: none;
-  }
+  .j2p-preview-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; background: #FFF; }
   .j2p-slider-row { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; }
   .j2p-slider-row input[type="range"] { flex: 1 1 auto; accent-color: var(--ink); min-width: 0; }
   .j2p-filter-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .j2p-filter-btn {
-    border: 2px solid var(--ink); border-radius: 5px;
-    background: var(--surface-alt); color: var(--ink);
-    font-family: var(--font-sans); font-size: 11px; font-weight: 800;
-    padding: 5px 6px; cursor: pointer;
+    border: 2px solid var(--ink); border-radius: 5px; background: var(--surface-alt); color: var(--ink);
+    font-family: var(--font-sans); font-size: 11px; font-weight: 800; padding: 5px 6px; cursor: pointer;
   }
   .j2p-filter-btn.active { background: var(--mint); box-shadow: 2px 2px 0 var(--ink); }
   .j2p-jump-sel {
-    border: 2px solid var(--ink); border-radius: 5px;
-    background: var(--surface); font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; padding: 3px 5px;
+    border: 2px solid var(--ink); border-radius: 5px; background: var(--surface); color: var(--ink);
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; padding: 3px 5px;
   }
 
-  /* Compress Foto Preview */
   .cmp-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   @media (max-width: 600px) { .cmp-compare { grid-template-columns: 1fr; } }
   .cmp-box {
     border: var(--border); border-radius: 8px; padding: 10px; background: var(--surface);
     display: flex; flex-direction: column; gap: 6px; align-items: center;
   }
-  .cmp-box img { max-width: 100%; max-height: 240px; border: 2px solid var(--ink); border-radius: 5px; object-fit: contain; background: #FFF; }
+  .cmp-box img, .prev-canvas { max-width: 100%; max-height: 360px; border: 2px solid var(--ink); border-radius: 6px; object-fit: contain; background: #FFF; display: block; margin: 0 auto; }
 
-  /* Signature Pad */
   .sig-pad-wrap {
     border: var(--border-lg); border-radius: 8px;
     background: repeating-conic-gradient(#EFECE0 0% 25%, #FFFFFF 0% 50%) 50% / 16px 16px;
-    overflow: hidden; touch-action: none; cursor: crosshair;
-    box-shadow: var(--shadow);
+    overflow: hidden; touch-action: none; cursor: crosshair; box-shadow: var(--shadow);
   }
   .sig-pad-wrap canvas { display: block; width: 100%; height: 260px; touch-action: none; }
-  .ink-dot {
-    width: 28px; height: 28px; border: 2.5px solid var(--ink); border-radius: 6px; cursor: pointer;
-    box-shadow: 2px 2px 0 var(--ink);
-  }
+  .ink-dot { width: 28px; height: 28px; border: 2.5px solid var(--ink); border-radius: 6px; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); }
   .ink-dot.active { outline: 3px solid var(--yellow-strong); outline-offset: 2px; }
+
+  .list-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 11px; border: 2px solid var(--ink); border-radius: 7px; background: var(--surface-alt);
+    margin-bottom: 8px;
+  }
+  .str-bar { height: 10px; border: 2px solid var(--ink); border-radius: 5px; background: var(--surface-alt); overflow: hidden; margin-top: 6px; }
+  .str-fill { height: 100%; width: 0; transition: width 0.2s ease, background-color 0.2s ease; }
 
   .toast-wrap {
     position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
@@ -264,9 +286,7 @@
   }
   .toast {
     padding: 9px 14px; border: var(--border); border-radius: 7px;
-    background: var(--yellow); color: var(--ink);
-    font-size: 12.5px; font-weight: 800; box-shadow: var(--shadow);
-    text-align: center;
+    background: var(--yellow); color: var(--ink); font-size: 12.5px; font-weight: 800; box-shadow: var(--shadow); text-align: center;
   }
   .toast.ok { background: var(--mint); }
   .toast.error { background: var(--peach); }
@@ -285,173 +305,255 @@
       </div>
       <div>
         <h1 class="brand-title">KOTAKHUB TOOLS</h1>
-        <p class="brand-sub">100% Offline di Browser &bull; Tanpa Login &bull; Aman Dokumen Pribadi</p>
+        <p class="brand-sub">9 Alat Offline Privat &bull; Tanpa Login &bull; 100% Lokal di Browser</p>
       </div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <span class="badge badge-mint badge-pixel">LOKAL / PRIVAT</span>
-      <a href="https://savingiki.my.id" class="btn btn-sm">KotakHub Utama &#8599;</a>
+      <button type="button" class="btn btn-sm" id="btnToolsTheme" title="Ganti Mode Siang / Malam">Malam</button>
+      <a href="https://savingiki.my.id" class="btn btn-primary btn-sm">KotakHub Utama &#8599;</a>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="tab-bar">
-      <button type="button" class="tab-btn active" data-tab="pdf">JPG TO PDF SCANNER</button>
-      <button type="button" class="tab-btn" data-tab="compress">COMPRESS &amp; RESIZE FOTO</button>
-      <button type="button" class="tab-btn" data-tab="ttd">TANDA TANGAN PNG</button>
+    <div class="cat-lbl">DOKUMEN &amp; FOTO (OFFLINE)</div>
+    <div class="tab-grid">
+      <button type="button" class="tab-btn active" data-tab="pdf"><span class="t-ico">&#128196;</span><span>JPG to PDF</span></button>
+      <button type="button" class="tab-btn" data-tab="compress"><span class="t-ico">&#128230;</span><span>Compress Foto</span></button>
+      <button type="button" class="tab-btn" data-tab="ttd"><span class="t-ico">&#9997;</span><span>Tanda Tangan</span></button>
+      <button type="button" class="tab-btn" data-tab="watermark"><span class="t-ico">&#128737;</span><span>Watermark KTP</span></button>
+      <button type="button" class="tab-btn" data-tab="pasfoto"><span class="t-ico">&#128100;</span><span>Pasfoto 3x4/4x6</span></button>
+    </div>
+    <div class="cat-lbl">KALKULATOR &amp; KEAMANAN</div>
+    <div class="tab-grid cols-4" style="margin-bottom:16px;">
+      <button type="button" class="tab-btn" data-tab="splitbill"><span class="t-ico">&#129534;</span><span>Split Bill</span></button>
+      <button type="button" class="tab-btn" data-tab="ipk"><span class="t-ico">&#127891;</span><span>Kalkulator IPK</span></button>
+      <button type="button" class="tab-btn" data-tab="xaucalc"><span class="t-ico">&#128200;</span><span>Lot XAUUSD</span></button>
+      <button type="button" class="tab-btn" data-tab="passgen"><span class="t-ico">&#128273;</span><span>Password Gen</span></button>
     </div>
 
-    <!-- ================= TAB 1: JPG TO PDF SCANNER ================= -->
-    <section id="panel-pdf">
+    <!-- 1. JPG TO PDF -->
+    <section id="panel-pdf" class="tool-panel">
       <div class="card tone-yellow">
         <h2 class="card-title">JPG TO PDF SCANNER</h2>
-        <p class="hint">Ubah banyak foto jadi PDF rapi bergaya pindai dokumen. Semua diproses langsung di HP/PC Anda — tidak pernah dikirim ke server mana pun!</p>
+        <p class="hint">Ubah banyak foto jadi PDF bergaya pindai dokumen. Diproses 100% di HP/PC Anda — tidak diunggah ke server mana pun.</p>
         <div class="dropzone" id="j2pDropzone">
           <div style="font-weight:800;font-size:13px;">Pilih Foto dari Galeri / File atau Ambil dari Kamera</div>
-          <div class="hint">Tarik kotak foto atau angka untuk mengurutkan. Putar bebas 0&deg;&ndash;360&deg; &amp; terapkan filter pindai.</div>
+          <div class="hint">Tarik kotak foto/angka untuk urutkan, putar 0&deg;&ndash;360&deg;, &amp; pilih filter scan.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <label class="btn btn-primary btn-sm" style="cursor:pointer;">+ Pilih Foto / Galeri<input type="file" id="j2pFileInput" accept="image/*" multiple class="hidden"></label>
             <label class="btn btn-blue btn-sm" style="cursor:pointer;">+ Ambil Kamera<input type="file" id="j2pCamInput" accept="image/*" capture="environment" class="hidden"></label>
           </div>
         </div>
       </div>
-
       <div id="j2pBatchBar" class="card tone-cream hidden">
         <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
             <span class="badge badge-pixel badge-yellow" id="j2pCountBadge">0 FOTO</span>
-            <span style="font-size:12px;font-weight:800;">Terapkan ke semua:</span>
             <button type="button" class="btn btn-sm" data-j2p-all-filter="asli">Asli</button>
             <button type="button" class="btn btn-sm btn-mint" data-j2p-all-filter="scan">Pindai Jelas</button>
             <button type="button" class="btn btn-sm" data-j2p-all-filter="bw">Hitam Putih</button>
             <button type="button" class="btn btn-sm" data-j2p-all-filter="gray">Abu-abu</button>
           </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" data-j2p-all-rot="-90">Semua -90&deg;</button>
             <button type="button" class="btn btn-sm" data-j2p-all-rot="90">Semua +90&deg;</button>
             <button type="button" class="btn btn-danger btn-sm" id="btnJ2pClear">Kosongkan</button>
           </div>
         </div>
       </div>
-
       <div id="j2pGridWrap" style="margin-bottom:14px;"></div>
-
       <div id="j2pExportCard" class="card tone-mint hidden">
         <div class="form-grid">
-          <div class="field">
-            <label for="j2pFileName">Nama File PDF</label>
-            <input id="j2pFileName" class="input" type="text" placeholder="Scan-Dokumen">
-          </div>
-          <div class="field">
-            <label for="j2pPageSize">Ukuran Halaman</label>
-            <select id="j2pPageSize" class="select">
-              <option value="a4">A4 Otomatis (Portrait / Landscape)</option>
-              <option value="fit">Sesuai Ukuran Foto</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="j2pQuality">Kualitas Kompresi JPEG</label>
-            <select id="j2pQuality" class="select">
-              <option value="0.88">Tajam (Standar Dokumen)</option>
-              <option value="0.72">Ringan (Hemat Ukuran File)</option>
-              <option value="0.95">Maksimal (Sangat Tajam)</option>
-            </select>
-          </div>
-          <div class="field" style="display:flex;justify-content:flex-end;">
-            <button type="button" class="btn btn-primary" id="btnJ2pBuild" style="width:100%;">Buat PDF Sekarang</button>
-          </div>
+          <div class="field"><label for="j2pFileName">Nama File PDF</label><input id="j2pFileName" class="input" type="text"></div>
+          <div class="field"><label for="j2pPageSize">Ukuran Halaman</label><select id="j2pPageSize" class="select"><option value="a4">A4 Otomatis (Portrait / Landscape)</option><option value="fit">Sesuai Ukuran Foto</option></select></div>
+          <div class="field"><label for="j2pQuality">Kualitas JPEG</label><select id="j2pQuality" class="select"><option value="0.88">Tajam (Standar Dokumen)</option><option value="0.72">Ringan</option><option value="0.95">Maksimal</option></select></div>
+          <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" id="btnJ2pBuild" style="width:100%;">Buat PDF Sekarang</button></div>
         </div>
         <div id="j2pResultWrap" style="margin-top:12px;"></div>
       </div>
     </section>
 
-    <!-- ================= TAB 2: COMPRESS & RESIZE FOTO ================= -->
-    <section id="panel-compress" class="hidden">
+    <!-- 2. COMPRESS FOTO -->
+    <section id="panel-compress" class="tool-panel hidden">
       <div class="card tone-blue">
         <h2 class="card-title">COMPRESS &amp; RESIZE FOTO</h2>
-        <p class="hint">Kecilkan ukuran foto (cocok untuk upload KTP, KTM, pasfoto, atau tugas yang dibatasi KB) — otomatis mencari kualitas terbaik di bawah target KB!</p>
+        <p class="hint">Kecilkan ukuran foto otomatis di bawah target KB (cocok untuk KTP, KTM, SIAKAD, atau tugas).</p>
         <div class="dropzone" id="cmpDropzone">
-          <div style="font-weight:800;font-size:13px;">Pilih Foto yang Ingin Dikecilkan</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <label class="btn btn-primary btn-sm" style="cursor:pointer;">+ Pilih Foto<input type="file" id="cmpFileInput" accept="image/*" class="hidden"></label>
             <label class="btn btn-mint btn-sm" style="cursor:pointer;">+ Ambil Kamera<input type="file" id="cmpCamInput" accept="image/*" capture="environment" class="hidden"></label>
           </div>
         </div>
       </div>
-
       <div id="cmpConfigCard" class="card hidden">
         <div class="form-grid">
-          <div class="field">
-            <label for="cmpTargetKb">Target Ukuran Maksimal</label>
-            <select id="cmpTargetKb" class="select">
-              <option value="100">Maksimal 100 KB</option>
-              <option value="200">Maksimal 200 KB</option>
-              <option value="300">Maksimal 300 KB</option>
-              <option value="500" selected>Maksimal 500 KB</option>
-              <option value="1024">Maksimal 1 MB (1024 KB)</option>
-              <option value="0">Bebas (Ikuti Slider Kualitas)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cmpMaxWidth">Lebar / Sisi Terpanjang Maksimal</label>
-            <select id="cmpMaxWidth" class="select">
-              <option value="0">Asli (Jangan Ubah Resolusi)</option>
-              <option value="1920">1920 px (Full HD)</option>
-              <option value="1280" selected>1280 px (Tajam &amp; Ringan)</option>
-              <option value="1024">1024 px (Dokumen / Web)</option>
-              <option value="800">800 px (Super Ringan)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cmpFormat">Format Hasil</label>
-            <select id="cmpFormat" class="select">
-              <option value="image/jpeg">JPEG (.jpg — paling kecil)</option>
-              <option value="image/webp">WEBP (.webp — modern &amp; tajam)</option>
-            </select>
-          </div>
-          <div class="field" style="display:flex;justify-content:flex-end;">
-            <button type="button" class="btn btn-primary" id="btnCmpRun" style="width:100%;">Kompres Sekarang</button>
-          </div>
+          <div class="field"><label for="cmpTargetKb">Target Ukuran Maksimal</label><select id="cmpTargetKb" class="select"><option value="100">Maks 100 KB</option><option value="200">Maks 200 KB</option><option value="300">Maks 300 KB</option><option value="500" selected>Maks 500 KB</option><option value="1024">Maks 1 MB</option><option value="0">Bebas</option></select></div>
+          <div class="field"><label for="cmpMaxWidth">Sisi Terpanjang Maksimal</label><select id="cmpMaxWidth" class="select"><option value="0">Asli</option><option value="1920">1920 px</option><option value="1280" selected>1280 px</option><option value="1024">1024 px</option><option value="800">800 px</option></select></div>
+          <div class="field"><label for="cmpFormat">Format Hasil</label><select id="cmpFormat" class="select"><option value="image/jpeg">JPEG (.jpg)</option><option value="image/webp">WEBP (.webp)</option></select></div>
+          <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-primary" id="btnCmpRun" style="width:100%;">Kompres Sekarang</button></div>
         </div>
         <div id="cmpResultWrap"></div>
       </div>
     </section>
 
-    <!-- ================= TAB 3: TANDA TANGAN PNG TRANSPARAN ================= -->
-    <section id="panel-ttd" class="hidden">
+    <!-- 3. TANDA TANGAN PNG -->
+    <section id="panel-ttd" class="tool-panel hidden">
       <div class="card tone-mint">
         <h2 class="card-title">TANDA TANGAN PNG TRANSPARAN</h2>
-        <p class="hint">Coret tanda tangan langsung pakai jari di HP atau mouse di PC. Unduh sebagai <strong>PNG latar transparan</strong> siap tempel di PDF / Word!</p>
+        <p class="hint">Coret tanda tangan pakai jari/mouse, lalu unduh sebagai PNG latar transparan siap tempel di PDF/Word.</p>
       </div>
-
       <div class="card">
         <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px;">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span style="font-size:12px;font-weight:800;">Warna Tinta:</span>
-            <button type="button" class="ink-dot active" data-ink="#111111" style="background:#111111;" title="Hitam"></button>
-            <button type="button" class="ink-dot" data-ink="#0B3B8C" style="background:#0B3B8C;" title="Biru Pulpen"></button>
-            <button type="button" class="ink-dot" data-ink="#1E293B" style="background:#1E293B;" title="Navy Gelap"></button>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span style="font-size:12px;font-weight:800;">Tebal:</span>
-            <input type="range" id="sigThickness" min="1.5" max="8" step="0.5" value="3" style="width:110px;accent-color:#1A1A2E;">
-            <span id="sigThickLbl" class="mono" style="font-size:12px;font-weight:800;">3 px</span>
-          </div>
+          <div style="display:flex;gap:8px;align-items:center;"><span style="font-size:12px;font-weight:800;">Tinta:</span><button type="button" class="ink-dot active" data-ink="#111111" style="background:#111111;"></button><button type="button" class="ink-dot" data-ink="#0B3B8C" style="background:#0B3B8C;"></button><button type="button" class="ink-dot" data-ink="#1E293B" style="background:#1E293B;"></button></div>
+          <div style="display:flex;gap:8px;align-items:center;"><span style="font-size:12px;font-weight:800;">Tebal:</span><input type="range" id="sigThickness" min="1.5" max="8" step="0.5" value="3" style="width:110px;"><span id="sigThickLbl" class="mono" style="font-size:12px;font-weight:800;">3 px</span></div>
         </div>
-
-        <div class="sig-pad-wrap">
-          <canvas id="sigCanvas"></canvas>
-        </div>
-
+        <div class="sig-pad-wrap"><canvas id="sigCanvas"></canvas></div>
         <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px;">
-          <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;cursor:pointer;">
-            <input type="checkbox" id="sigAutoTrim" checked style="width:16px;height:16px;accent-color:#1A1A2E;">
-            Potong ruang kosong otomatis (auto-crop)
-          </label>
+          <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;cursor:pointer;"><input type="checkbox" id="sigAutoTrim" checked> Auto-crop ruang kosong</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn btn-sm" id="btnSigUndo">Undo</button>
             <button type="button" class="btn btn-danger btn-sm" id="btnSigClear">Bersihkan</button>
             <button type="button" class="btn btn-primary btn-sm" id="btnSigDownload">&#11015; Download PNG</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WATERMARK KTP AMAN -->
+    <section id="panel-watermark" class="tool-panel hidden">
+      <div class="card tone-peach">
+        <h2 class="card-title">WATERMARK KTP / DOKUMEN AMAN</h2>
+        <p class="hint">Lindungi foto KTP/dokumen dari penyalahgunaan dengan cap miring + tanggal otomatis. 100% lokal di perangkat Anda!</p>
+        <div class="dropzone">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">+ Pilih Foto KTP/Dokumen<input type="file" id="wmFileInput" accept="image/*" class="hidden"></label>
+            <label class="btn btn-blue btn-sm" style="cursor:pointer;">+ Ambil Kamera<input type="file" id="wmCamInput" accept="image/*" capture="environment" class="hidden"></label>
+          </div>
+        </div>
+      </div>
+      <div id="wmWorkCard" class="card hidden">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field"><label for="wmText">Teks Watermark</label><input id="wmText" class="input" type="text" value="HANYA UNTUK VERIFIKASI"></div>
+          <div class="field"><label for="wmMode">Pola Cap</label><select id="wmMode" class="select"><option value="repeat">Penuh Berulang (Paling Aman)</option><option value="single">1 Baris Besar di Tengah</option></select></div>
+          <div class="field"><label for="wmColor">Warna Teks</label><select id="wmColor" class="select"><option value="#DC2626">Merah Jelas</option><option value="#111111">Hitam</option><option value="#FFFFFF">Putih</option><option value="#1D4ED8">Biru</option></select></div>
+          <div class="field"><label for="wmOpacity">Transparansi (<span id="wmOpLbl">42%</span>)</label><input id="wmOpacity" type="range" min="15" max="85" value="42"></div>
+          <div class="field"><label for="wmSize">Ukuran Font (<span id="wmSzLbl">100%</span>)</label><input id="wmSize" type="range" min="50" max="180" value="100"></div>
+          <div class="field" style="justify-content:center;"><label style="display:inline-flex;align-items:center;gap:8px;font-weight:800;cursor:pointer;"><input type="checkbox" id="wmAddDate" checked> Tambahkan tanggal hari ini otomatis</label></div>
+        </div>
+        <canvas id="wmCanvas" class="prev-canvas"></canvas>
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;"><button type="button" class="btn btn-primary" id="btnWmDownload">&#11015; Download Foto Ber-Watermark</button></div>
+      </div>
+    </section>
+
+    <!-- 5. PASFOTO 3x4 / 4x6 / 2x3 -->
+    <section id="panel-pasfoto" class="tool-panel hidden">
+      <div class="card tone-pink">
+        <h2 class="card-title">MAKER PASFOTO 2&times;3 / 3&times;4 / 4&times;6</h2>
+        <p class="hint">Crop rasio pasfoto presisi + opsi <strong>lembar cetak 4R isi 6 foto</strong> siap cetak di percetakan!</p>
+        <div class="dropzone">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">+ Pilih Foto<input type="file" id="pfFileInput" accept="image/*" class="hidden"></label>
+            <label class="btn btn-blue btn-sm" style="cursor:pointer;">+ Ambil Kamera<input type="file" id="pfCamInput" accept="image/*" capture="user" class="hidden"></label>
+          </div>
+        </div>
+      </div>
+      <div id="pfWorkCard" class="card hidden">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field"><label for="pfSize">Ukuran Pasfoto</label><select id="pfSize" class="select"><option value="3x4">3 &times; 4 cm (Standar)</option><option value="4x6">4 &times; 6 cm</option><option value="2x3">2 &times; 3 cm</option></select></div>
+          <div class="field"><label for="pfBg">Warna Latar / Bingkai</label><select id="pfBg" class="select"><option value="#D90429">Merah (Tahun Ganjil)</option><option value="#0052CC">Biru (Tahun Genap)</option><option value="#FFFFFF">Putih</option></select></div>
+          <div class="field"><label for="pfZoom">Zoom (<span id="pfZoomLbl">100%</span>)</label><input id="pfZoom" type="range" min="100" max="260" value="100"></div>
+          <div class="field"><label for="pfOffY">Geser Atas / Bawah (<span id="pfOffYLbl">0</span>)</label><input id="pfOffY" type="range" min="-50" max="50" value="0"></div>
+        </div>
+        <canvas id="pfCanvas" class="prev-canvas" style="max-height:320px;"></canvas>
+        <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-blue" id="btnPfSingle">&#11015; Download 1 Foto</button>
+          <button type="button" class="btn btn-primary" id="btnPfSheet">&#11015; Download Lembar 4R (6 Foto)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. SPLIT BILL NONGKRONG -->
+    <section id="panel-splitbill" class="tool-panel hidden">
+      <div class="card tone-aqua">
+        <h2 class="card-title">SPLIT BILL NONGKRONG</h2>
+        <p class="hint">Hitung patungan adil lengkap pajak, service, ongkir &amp; diskon — langsung <strong>Salin Format WhatsApp</strong>!</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="sbName" class="input" style="flex:1 1 160px;" placeholder="Nama (mis. Budi)">
+          <input id="sbPrice" class="input mono" style="flex:1 1 140px;" type="number" min="0" placeholder="Harga (mis. 35000)">
+          <button type="button" class="btn btn-mint" id="btnSbAdd">+ Tambah</button>
+        </div>
+        <div id="sbList"></div>
+        <div class="form-grid cols-3" style="margin-top:12px;">
+          <div class="field"><label for="sbTax">Pajak / PPN (%)</label><input id="sbTax" class="input mono" type="number" value="0" min="0"></div>
+          <div class="field"><label for="sbFee">Ongkir / Service (Rp)</label><input id="sbFee" class="input mono" type="number" value="0" min="0"></div>
+          <div class="field"><label for="sbDisc">Diskon Total (Rp)</label><input id="sbDisc" class="input mono" type="number" value="0" min="0"></div>
+        </div>
+        <div id="sbResult" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- 7. KALKULATOR IPK & TARGET -->
+    <section id="panel-ipk" class="tool-panel hidden">
+      <div class="card tone-lilac">
+        <h2 class="card-title">KALKULATOR IPK &amp; TARGET SEMESTER</h2>
+        <p class="hint">Hitung IP semester &amp; simulasi nilai minimal yang harus dikejar untuk tembus target IPK.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <input id="ipkMk" class="input" style="flex:2 1 180px;" placeholder="Mata Kuliah (mis. Basis Data)">
+          <input id="ipkSks" class="input mono" style="flex:0 1 85px;" type="number" min="1" max="8" value="3" placeholder="SKS">
+          <select id="ipkGrade" class="select mono" style="flex:0 1 100px;">
+            <option value="4">A (4.0)</option><option value="3.7">A- (3.7)</option><option value="3.3">B+ (3.3)</option>
+            <option value="3">B (3.0)</option><option value="2.7">B- (2.7)</option><option value="2.3">C+ (2.3)</option>
+            <option value="2">C (2.0)</option><option value="1">D (1.0)</option><option value="0">E (0.0)</option>
+          </select>
+          <button type="button" class="btn btn-mint" id="btnIpkAdd">+ Tambah</button>
+        </div>
+        <div id="ipkList"></div>
+        <div id="ipkSummary" class="kpi-row"></div>
+      </div>
+    </section>
+
+    <!-- 8. KALKULATOR LOT & RISK XAUUSD -->
+    <section id="panel-xaucalc" class="tool-panel hidden">
+      <div class="card tone-cream">
+        <h2 class="card-title">RISK &amp; LOT CALCULATOR XAUUSD</h2>
+        <p class="hint">Hitung ukuran lot aman XAUUSD berdasarkan modal, % risiko, &amp; jarak Stop Loss (1 lot = 100 oz &rarr; $1/pip per 0.01 lot).</p>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="field"><label for="xcModal">Modal Akun (USD $)</label><input id="xcModal" class="input mono" type="number" min="1" step="10" value="100"></div>
+          <div class="field"><label for="xcRisk">Risiko per Trade (%)</label><input id="xcRisk" class="input mono" type="number" min="0.1" max="100" step="0.5" value="2"></div>
+          <div class="field"><label for="xcSl">Jarak Stop Loss (USD harga / poin)</label><input id="xcSl" class="input mono" type="number" min="0.1" step="0.5" value="5"></div>
+          <div class="field"><label for="xcKurs">Kurs USD &rarr; IDR</label><input id="xcKurs" class="input mono" type="number" min="1000" step="100" value="16000"></div>
+        </div>
+        <div id="xcResult" class="kpi-row"></div>
+      </div>
+    </section>
+
+    <!-- 9. GENERATOR PASSWORD AMAN -->
+    <section id="panel-passgen" class="tool-panel hidden">
+      <div class="card tone-mint">
+        <h2 class="card-title">GENERATOR PASSWORD AMAN</h2>
+        <p class="hint">Buat password acak kriptografis (Web Crypto API) langsung di browser — nol dikirim ke internet!</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+          <input id="pgOutput" class="input mono" readonly style="flex:1 1 240px;font-size:16px;letter-spacing:0.6px;">
+          <button type="button" class="btn btn-blue" id="btnPgCopy">Salin</button>
+          <button type="button" class="btn btn-primary" id="btnPgGen">Acak Baru</button>
+        </div>
+        <div class="str-bar"><div id="pgStrFill" class="str-fill"></div></div>
+        <div id="pgStrLbl" class="hint" style="margin-top:4px;margin-bottom:12px;">Kekuatan: -</div>
+        <div class="form-grid">
+          <div class="field"><label for="pgLen">Panjang Karakter (<span id="pgLenLbl">16</span>)</label><input id="pgLen" type="range" min="8" max="48" value="16"></div>
+          <div class="field" style="flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;padding-top:12px;">
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="pgUp" checked> A-Z</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="pgLow" checked> a-z</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="pgNum" checked> 0-9</label>
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;"><input type="checkbox" id="pgSym" checked> !@#</label>
           </div>
         </div>
       </div>
@@ -472,286 +574,197 @@
     var kb = bytes / 1024;
     return kb >= 1024 ? (kb / 1024).toFixed(2) + ' MB' : Math.round(kb) + ' KB';
   }
+  function fmtRp(n) {
+    var num = Math.round(Number(n) || 0);
+    return (num < 0 ? '-Rp ' : 'Rp ') + String(Math.abs(num)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
   function showToast(msg, kind) {
-    var wrap = $('toastWrap');
-    if (!wrap) return;
+    var wrap = $('toastWrap'); if (!wrap) return;
     var el = document.createElement('div');
     el.className = 'toast' + (kind === 'ok' ? ' ok' : (kind === 'error' ? ' error' : ''));
     el.textContent = String(msg || '');
     wrap.appendChild(el);
-    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+    setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+  }
+  function copyText(txt, okMsg) {
+    var v = String(txt || ''); if (!v) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(function() { showToast(okMsg || 'Berhasil disalin!', 'ok'); }).catch(function() { fallbackCopy(v, okMsg); });
+    } else fallbackCopy(v, okMsg);
+  }
+  function fallbackCopy(v, okMsg) {
+    var ta = document.createElement('textarea'); ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(okMsg || 'Berhasil disalin!', 'ok'); } catch (e) { showToast('Gagal menyalin otomatis.', 'error'); }
+    document.body.removeChild(ta);
   }
 
-  /* ==================== TAB NAVIGATION ==================== */
+  /* DARK MODE SYNCED WITH savingiki.my.id */
+  function applyToolsTheme(th) {
+    var dark = th === 'dark';
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    if ($('btnToolsTheme')) $('btnToolsTheme').textContent = dark ? 'Siang' : 'Malam';
+  }
+  try { applyToolsTheme(localStorage.getItem('kh_theme') || 'light'); } catch (e) {}
+  $('btnToolsTheme').addEventListener('click', function() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyToolsTheme(next);
+    try { localStorage.setItem('kh_theme', next); } catch (e) {}
+  });
+
+  /* TAB NAVIGATION */
   document.querySelectorAll('.tab-btn').forEach(function(b) {
     b.addEventListener('click', function() {
       var tab = b.getAttribute('data-tab');
       document.querySelectorAll('.tab-btn').forEach(function(x) { x.classList.toggle('active', x === b); });
-      $('panel-pdf').classList.toggle('hidden', tab !== 'pdf');
-      $('panel-compress').classList.toggle('hidden', tab !== 'compress');
-      $('panel-ttd').classList.toggle('hidden', tab !== 'ttd');
+      document.querySelectorAll('.tool-panel').forEach(function(p) { p.classList.toggle('hidden', p.id !== 'panel-' + tab); });
       if (tab === 'ttd') initSigCanvasSize();
+      if (tab === 'xaucalc') calcXau();
+      if (tab === 'passgen' && !$('pgOutput').value) genPassword();
     });
   });
 
-  /* ==================== TAB 1: JPG TO PDF SCANNER ==================== */
-  var j2pState = { items: [], seq: 1, batchFilter: 'scan', lastPdfUrl: '' };
-  (function setDefName() {
+  /* ==================== 1. JPG TO PDF SCANNER ==================== */
+  var j2pState = { items: [], seq: 1, lastPdfUrl: '' };
+  (function() {
     var d = new Date();
-    var ds = String(d.getFullYear()) + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-    if ($('j2pFileName')) $('j2pFileName').value = 'Scan-Dokumen-' + ds;
+    $('j2pFileName').value = 'Scan-Dokumen-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
   })();
-
-  function normDeg(deg) {
-    var d = Math.round(Number(deg) || 0) % 360;
-    return d < 0 ? d + 360 : d;
-  }
-
+  function normDeg(deg) { var d = Math.round(Number(deg) || 0) % 360; return d < 0 ? d + 360 : d; }
   function applyFilter(ctx, w, h, flt, br, ct) {
     if (flt === 'asli' && br === 0 && ct === 0) return;
-    var idata = ctx.getImageData(0, 0, w, h);
-    var d = idata.data;
-    var len = d.length;
-    var wp = 255;
+    var idata = ctx.getImageData(0, 0, w, h), d = idata.data, len = d.length, wp = 255;
     if (flt === 'scan') {
-      var hist = new Uint32Array(256);
-      var step = Math.max(4, Math.floor((len / 4) / 25000) * 4);
-      var total = 0;
-      for (var hi = 0; hi < len; hi += step) {
-        var lm0 = (0.299 * d[hi] + 0.587 * d[hi + 1] + 0.114 * d[hi + 2]) | 0;
-        hist[lm0 > 255 ? 255 : lm0]++; total++;
-      }
+      var hist = new Uint32Array(256), step = Math.max(4, Math.floor((len / 4) / 25000) * 4), total = 0;
+      for (var hi = 0; hi < len; hi += step) { var l0 = (0.299 * d[hi] + 0.587 * d[hi + 1] + 0.114 * d[hi + 2]) | 0; hist[l0 > 255 ? 255 : l0]++; total++; }
       var acc = 0, tgt = Math.floor(total * 0.88);
       for (var bv = 0; bv < 256; bv++) { acc += hist[bv]; if (acc >= tgt) { wp = bv; break; } }
       if (wp < 150) wp = 150; if (wp > 250) wp = 250;
     }
-    var bp = flt === 'scan' ? 28 : 0;
-    var span = Math.max(1, wp - bp);
+    var bp = flt === 'scan' ? 28 : 0, span = Math.max(1, wp - bp);
     var effC = ct + (flt === 'scan' ? 18 : (flt === 'gray' ? 12 : 0));
     var cf = (259 * (effC + 255)) / (255 * (259 - effC));
     for (var i = 0; i < len; i += 4) {
       var r = d[i], g = d[i + 1], b = d[i + 2];
-      if (flt === 'bw') {
-        var gy = cf * (0.299 * r + 0.587 * g + 0.114 * b + br - 128) + 128;
-        var v = gy > 142 ? 255 : (gy < 102 ? 0 : (gy - 102) * 6.375);
-        d[i] = d[i + 1] = d[i + 2] = v < 0 ? 0 : (v > 255 ? 255 : v);
-        continue;
-      }
-      if (flt === 'gray') {
-        var gr = cf * (0.299 * r + 0.587 * g + 0.114 * b + br - 128) + 128;
-        d[i] = d[i + 1] = d[i + 2] = gr < 0 ? 0 : (gr > 255 ? 255 : gr);
-        continue;
-      }
-      if (flt === 'scan') {
-        r = ((r - bp) * 255) / span; g = ((g - bp) * 255) / span; b = ((b - bp) * 255) / span;
-        var lm = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (lm > 195) { var bst = (lm - 195) * 0.6; r += bst; g += bst; b += bst; }
-      }
+      if (flt === 'bw') { var gy = cf * (0.299 * r + 0.587 * g + 0.114 * b + br - 128) + 128; var v = gy > 142 ? 255 : (gy < 102 ? 0 : (gy - 102) * 6.375); d[i] = d[i + 1] = d[i + 2] = v < 0 ? 0 : (v > 255 ? 255 : v); continue; }
+      if (flt === 'gray') { var gr = cf * (0.299 * r + 0.587 * g + 0.114 * b + br - 128) + 128; d[i] = d[i + 1] = d[i + 2] = gr < 0 ? 0 : (gr > 255 ? 255 : gr); continue; }
+      if (flt === 'scan') { r = ((r - bp) * 255) / span; g = ((g - bp) * 255) / span; b = ((b - bp) * 255) / span; var lm = 0.299 * r + 0.587 * g + 0.114 * b; if (lm > 195) { var bst = (lm - 195) * 0.6; r += bst; g += bst; b += bst; } }
       r = cf * (r + br - 128) + 128; g = cf * (g + br - 128) + 128; b = cf * (b + br - 128) + 128;
-      d[i] = r < 0 ? 0 : (r > 255 ? 255 : r);
-      d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g);
-      d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
+      d[i] = r < 0 ? 0 : (r > 255 ? 255 : r); d[i + 1] = g < 0 ? 0 : (g > 255 ? 255 : g); d[i + 2] = b < 0 ? 0 : (b > 255 ? 255 : b);
     }
     ctx.putImageData(idata, 0, 0);
   }
-
   function renderJ2pCanvas(item, maxDim) {
-    var img = item.img;
-    var iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
-    var sc = Math.min(1, maxDim / Math.max(iw, ih));
-    var sw = Math.max(1, Math.round(iw * sc)), sh = Math.max(1, Math.round(ih * sc));
-    var rad = normDeg(item.deg) * Math.PI / 180;
-    var cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
+    var img = item.img, iw = img.naturalWidth || 1, ih = img.naturalHeight || 1;
+    var sc = Math.min(1, maxDim / Math.max(iw, ih)), sw = Math.max(1, Math.round(iw * sc)), sh = Math.max(1, Math.round(ih * sc));
+    var rad = normDeg(item.deg) * Math.PI / 180, cos = Math.abs(Math.cos(rad)), sin = Math.abs(Math.sin(rad));
     var cw = Math.max(1, Math.round(sw * cos + sh * sin)), ch = Math.max(1, Math.round(sw * sin + sh * cos));
     var c = document.createElement('canvas'); c.width = cw; c.height = ch;
-    var ctx = c.getContext('2d');
-    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cw, ch);
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cw, ch);
     ctx.save(); ctx.translate(cw / 2, ch / 2); ctx.rotate(rad); ctx.drawImage(img, -sw / 2, -sh / 2, sw, sh); ctx.restore();
     applyFilter(ctx, cw, ch, item.filter, item.brightness, item.contrast);
     return c;
   }
-
-  function rebuildPreview(it) {
-    if (!it || !it.img) return false;
-    try { it.previewUrl = renderJ2pCanvas(it, 420).toDataURL('image/jpeg', 0.8); return true; }
-    catch (e) { showToast('Gagal memproses preview foto.', 'error'); return false; }
-  }
-
+  function rebuildPreview(it) { try { it.previewUrl = renderJ2pCanvas(it, 420).toDataURL('image/jpeg', 0.8); return true; } catch (e) { return false; } }
   function syncBatchUi() {
-    var shared = '';
-    if (j2pState.items.length) {
-      shared = j2pState.items[0].filter;
-      for (var i = 1; i < j2pState.items.length; i++) {
-        if (j2pState.items[i].filter !== shared) { shared = ''; break; }
-      }
-    }
-    j2pState.batchFilter = shared;
-    document.querySelectorAll('[data-j2p-all-filter]').forEach(function(b) {
-      b.classList.toggle('btn-mint', !!shared && b.getAttribute('data-j2p-all-filter') === shared);
-    });
+    var shared = j2pState.items.length ? j2pState.items[0].filter : '';
+    for (var i = 1; i < j2pState.items.length; i++) if (j2pState.items[i].filter !== shared) { shared = ''; break; }
+    document.querySelectorAll('[data-j2p-all-filter]').forEach(function(b) { b.classList.toggle('btn-mint', !!shared && b.getAttribute('data-j2p-all-filter') === shared); });
   }
-
   function addJ2pFiles(fileList) {
     var valid = [];
-    for (var i = 0; i < (fileList || []).length; i++) {
-      if (fileList[i] && /^image\//i.test(fileList[i].type || '')) valid.push(fileList[i]);
-    }
-    if (!valid.length) { showToast('Pilih file gambar (JPG / PNG / WEBP).', 'error'); return; }
+    for (var i = 0; i < (fileList || []).length; i++) if (fileList[i] && /^image\//i.test(fileList[i].type || '')) valid.push(fileList[i]);
+    if (!valid.length) { showToast('Pilih file gambar.', 'error'); return; }
     var slots = new Array(valid.length), pending = valid.length;
     function done() {
-      var add = 0;
-      for (var k = 0; k < slots.length; k++) if (slots[k]) { j2pState.items.push(slots[k]); add++; }
-      if (add) showToast(add + ' foto ditambahkan (mode Pindai Jelas).', 'ok');
-      renderJ2pGrid();
+      var add = 0; for (var k = 0; k < slots.length; k++) if (slots[k]) { j2pState.items.push(slots[k]); add++; }
+      if (add) showToast(add + ' foto ditambahkan.', 'ok'); renderJ2pGrid();
     }
-    for (var j = 0; j < valid.length; j++) {
-      (function(file, idx) {
-        var u = URL.createObjectURL(file);
-        var im = new Image();
-        im.onload = function() {
-          var it = { id: 'J' + (j2pState.seq++), name: file.name || 'foto.jpg', objUrl: u, img: im, deg: 0, filter: 'scan', brightness: 0, contrast: 0, previewUrl: '' };
-          rebuildPreview(it); slots[idx] = it;
-          if (--pending === 0) done();
-        };
-        im.onerror = function() { URL.revokeObjectURL(u); if (--pending === 0) done(); };
-        im.src = u;
-      })(valid[j], j);
-    }
+    valid.forEach(function(file, idx) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function() { var it = { id: 'J' + (j2pState.seq++), name: file.name || 'foto.jpg', objUrl: u, img: im, deg: 0, filter: 'scan', brightness: 0, contrast: 0, previewUrl: '' }; rebuildPreview(it); slots[idx] = it; if (--pending === 0) done(); };
+      im.onerror = function() { URL.revokeObjectURL(u); if (--pending === 0) done(); };
+      im.src = u;
+    });
   }
-
-  function moveJ2p(from, to) {
-    var a = j2pState.items;
-    if (from < 0 || from >= a.length || to < 0 || to >= a.length || from === to) return;
-    var mv = a.splice(from, 1)[0]; a.splice(to, 0, mv);
-    renderJ2pGrid();
+  function moveJ2p(f, t) {
+    var a = j2pState.items; if (f < 0 || f >= a.length || t < 0 || t >= a.length || f === t) return;
+    var mv = a.splice(f, 1)[0]; a.splice(t, 0, mv); renderJ2pGrid();
   }
-
   function renderJ2pGrid() {
     var items = j2pState.items;
     $('j2pBatchBar').classList.toggle('hidden', !items.length);
     $('j2pExportCard').classList.toggle('hidden', !items.length);
     $('j2pCountBadge').textContent = items.length + ' FOTO';
     syncBatchUi();
-    if (!items.length) {
-      $('j2pGridWrap').innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA FOTO</div><div class="hint">Klik + Pilih Foto / Galeri atau + Ambil Kamera di atas.</div></div>';
-      $('j2pResultWrap').innerHTML = '';
-      return;
-    }
+    if (!items.length) { $('j2pGridWrap').innerHTML = '<div class="empty-box"><div class="empty-title">BELUM ADA FOTO</div><div class="hint">Tambahkan foto di atas untuk mulai membuat PDF.</div></div>'; $('j2pResultWrap').innerHTML = ''; return; }
     var html = '<div class="j2p-grid">';
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i], deg = normDeg(it.deg);
-      var opts = '';
-      for (var ji = 0; ji < items.length; ji++) opts += '<option value="' + ji + '"' + (ji === i ? ' selected' : '') + '>#' + (ji + 1) + '</option>';
-      html +=
-        '<div class="j2p-card" data-idx="' + i + '">' +
-          '<div class="j2p-head">' +
-            '<div style="display:flex;align-items:center;gap:6px;">' +
-              '<span class="j2p-num-badge" data-handle="' + i + '"><span class="j2p-drag-grip">&#8942;&#8942;</span>' + (i + 1) + '</span>' +
-              '<select class="j2p-jump-sel" data-jump="' + i + '">' + opts + '</select>' +
-            '</div>' +
-            '<div style="display:flex;gap:4px;">' +
-              '<button type="button" class="btn btn-sm btn-icon" data-left="' + i + '"' + (i === 0 ? ' disabled' : '') + '>&larr;</button>' +
-              '<button type="button" class="btn btn-sm btn-icon" data-right="' + i + '"' + (i === items.length - 1 ? ' disabled' : '') + '>&rarr;</button>' +
-              '<button type="button" class="btn btn-danger btn-sm btn-icon" data-del="' + i + '">&#10005;</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="j2p-preview-wrap"><img class="j2p-img" data-id="' + it.id + '" src="' + it.previewUrl + '" alt="Halaman ' + (i + 1) + '"></div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<span class="hint" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%;">' + esc(it.name) + '</span>' +
-            '<div style="display:flex;gap:4px;">' +
-              '<button type="button" class="btn btn-sm" style="padding:4px 7px;font-size:11px;" data-rot="' + i + '" data-deg="-90">-90&deg;</button>' +
-              '<button type="button" class="btn btn-sm" style="padding:4px 7px;font-size:11px;" data-rot="' + i + '" data-deg="90">+90&deg;</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="j2p-slider-row"><span>Putar</span><input type="range" data-sl-deg="' + i + '" min="0" max="360" step="1" value="' + deg + '"><span class="mono" data-lbl-deg="' + it.id + '" style="min-width:34px;text-align:right;">' + deg + '&deg;</span></div>' +
-          '<div class="j2p-filter-pills">' +
-            '<button type="button" class="j2p-filter-btn' + (it.filter === 'asli' ? ' active' : '') + '" data-flt="' + i + '" data-val="asli">Asli</button>' +
-            '<button type="button" class="j2p-filter-btn' + (it.filter === 'scan' ? ' active' : '') + '" data-flt="' + i + '" data-val="scan">Pindai Jelas</button>' +
-            '<button type="button" class="j2p-filter-btn' + (it.filter === 'bw' ? ' active' : '') + '" data-flt="' + i + '" data-val="bw">Hitam Putih</button>' +
-            '<button type="button" class="j2p-filter-btn' + (it.filter === 'gray' ? ' active' : '') + '" data-flt="' + i + '" data-val="gray">Abu-abu</button>' +
-          '</div>' +
-          '<div class="j2p-slider-row"><span>Cerah</span><input type="range" data-sl-br="' + i + '" min="-60" max="60" step="2" value="' + it.brightness + '"><span>Kontras</span><input type="range" data-sl-ct="' + i + '" min="-40" max="80" step="2" value="' + it.contrast + '"></div>' +
-        '</div>';
-    }
-    html += '</div>';
-    $('j2pGridWrap').innerHTML = html;
+    items.forEach(function(it, i) {
+      var deg = normDeg(it.deg), opts = '';
+      for (var j = 0; j < items.length; j++) opts += '<option value="' + j + '"' + (j === i ? ' selected' : '') + '>#' + (j + 1) + '</option>';
+      html += '<div class="j2p-card" data-idx="' + i + '">' +
+        '<div class="j2p-head"><div style="display:flex;gap:6px;align-items:center;"><span class="j2p-num-badge" data-handle="' + i + '"><span class="j2p-drag-grip">&#8942;&#8942;</span>' + (i + 1) + '</span><select class="j2p-jump-sel" data-jump="' + i + '">' + opts + '</select></div>' +
+        '<div style="display:flex;gap:4px;"><button type="button" class="btn btn-sm btn-icon" data-left="' + i + '"' + (i === 0 ? ' disabled' : '') + '>&larr;</button><button type="button" class="btn btn-sm btn-icon" data-right="' + i + '"' + (i === items.length - 1 ? ' disabled' : '') + '>&rarr;</button><button type="button" class="btn btn-danger btn-sm btn-icon" data-del="' + i + '">&#10005;</button></div></div>' +
+        '<div class="j2p-preview-wrap"><img class="j2p-img" data-id="' + it.id + '" src="' + it.previewUrl + '" alt="Hal ' + (i + 1) + '"></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span class="hint" style="font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52%;">' + esc(it.name) + '</span><div style="display:flex;gap:4px;"><button type="button" class="btn btn-sm" style="padding:4px 7px;font-size:11px;" data-rot="' + i + '" data-deg="-90">-90&deg;</button><button type="button" class="btn btn-sm" style="padding:4px 7px;font-size:11px;" data-rot="' + i + '" data-deg="90">+90&deg;</button></div></div>' +
+        '<div class="j2p-slider-row"><span>Putar</span><input type="range" data-sl-deg="' + i + '" min="0" max="360" value="' + deg + '"><span class="mono" data-lbl-deg="' + it.id + '" style="min-width:34px;text-align:right;">' + deg + '&deg;</span></div>' +
+        '<div class="j2p-filter-pills"><button type="button" class="j2p-filter-btn' + (it.filter === 'asli' ? ' active' : '') + '" data-flt="' + i + '" data-val="asli">Asli</button><button type="button" class="j2p-filter-btn' + (it.filter === 'scan' ? ' active' : '') + '" data-flt="' + i + '" data-val="scan">Pindai Jelas</button><button type="button" class="j2p-filter-btn' + (it.filter === 'bw' ? ' active' : '') + '" data-flt="' + i + '" data-val="bw">Hitam Putih</button><button type="button" class="j2p-filter-btn' + (it.filter === 'gray' ? ' active' : '') + '" data-flt="' + i + '" data-val="gray">Abu-abu</button></div>' +
+        '<div class="j2p-slider-row"><span>Cerah</span><input type="range" data-sl-br="' + i + '" min="-60" max="60" step="2" value="' + it.brightness + '"><span>Kontras</span><input type="range" data-sl-ct="' + i + '" min="-40" max="80" step="2" value="' + it.contrast + '"></div>' +
+      '</div>';
+    });
+    $('j2pGridWrap').innerHTML = html + '</div>';
   }
-
   function strToU8(s) { var u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i) & 255; return u; }
   function pad10(n) { var s = String(n); while (s.length < 10) s = '0' + s; return s; }
   function buildPdfBlob(pages, mode) {
-    var chunks = [], off = 0, offs = [0];
+    var chunks = [], off = 0, offs = [0], pageNums = [], next = 3, bodies = [];
     function pushU8(u) { chunks.push(u); off += u.length; }
     function pushS(s) { pushU8(strToU8(s)); }
     pushS('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
-    var pageNums = [], next = 3, bodies = [];
-    for (var i = 0; i < pages.length; i++) {
-      var pg = pages[i], pw, ph, dw, dh, tx, ty;
-      if (mode === 'fit') {
-        var nr = Math.min(842 / Math.max(pg.w, pg.h), 1);
-        pw = Math.max(100, +(pg.w * nr).toFixed(2)); ph = Math.max(100, +(pg.h * nr).toFixed(2));
-        dw = pw; dh = ph; tx = 0; ty = 0;
-      } else {
-        var land = pg.w > pg.h; pw = land ? 841.89 : 595.28; ph = land ? 595.28 : 841.89;
-        var sc = Math.min((pw - 32) / pg.w, (ph - 32) / pg.h);
-        dw = +(pg.w * sc).toFixed(2); dh = +(pg.h * sc).toFixed(2);
-        tx = +((pw - dw) / 2).toFixed(2); ty = +((ph - dh) / 2).toFixed(2);
-      }
+    pages.forEach(function(pg) {
+      var pw, ph, dw, dh, tx, ty;
+      if (mode === 'fit') { var nr = Math.min(842 / Math.max(pg.w, pg.h), 1); pw = Math.max(100, +(pg.w * nr).toFixed(2)); ph = Math.max(100, +(pg.h * nr).toFixed(2)); dw = pw; dh = ph; tx = 0; ty = 0; }
+      else { var land = pg.w > pg.h; pw = land ? 841.89 : 595.28; ph = land ? 595.28 : 841.89; var sc = Math.min((pw - 32) / pg.w, (ph - 32) / pg.h); dw = +(pg.w * sc).toFixed(2); dh = +(pg.h * sc).toFixed(2); tx = +((pw - dw) / 2).toFixed(2); ty = +((ph - dh) / 2).toFixed(2); }
       var iN = next++, cN = next++, pN = next++; pageNums.push(pN);
       bodies.push({ n: iN, k: 'i', w: pg.w, h: pg.h, b: pg.bytes });
       bodies.push({ n: cN, k: 'c', s: 'q ' + dw + ' 0 0 ' + dh + ' ' + tx + ' ' + ty + ' cm /Im0 Do Q\n' });
       bodies.push({ n: pN, k: 'p', pw: pw, ph: ph, iN: iN, cN: cN });
-    }
+    });
     offs[1] = off; pushS('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
     offs[2] = off; pushS('2 0 obj\n<< /Type /Pages /Kids [' + pageNums.map(function(n) { return n + ' 0 R'; }).join(' ') + '] /Count ' + pageNums.length + ' >>\nendobj\n');
-    for (var bi = 0; bi < bodies.length; bi++) {
-      var bo = bodies[bi]; offs[bo.n] = off;
+    bodies.forEach(function(bo) {
+      offs[bo.n] = off;
       if (bo.k === 'i') { pushS(bo.n + ' 0 obj\n<< /Type /XObject /Subtype /Image /Width ' + bo.w + ' /Height ' + bo.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + bo.b.length + ' >>\nstream\n'); pushU8(bo.b); pushS('\nendstream\nendobj\n'); }
       else if (bo.k === 'c') { var cb = strToU8(bo.s); pushS(bo.n + ' 0 obj\n<< /Length ' + cb.length + ' >>\nstream\n'); pushU8(cb); pushS('endstream\nendobj\n'); }
-      else { pushS(bo.n + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + bo.pw + ' ' + bo.ph + '] /Resources << /XObject << /Im0 ' + bo.iN + ' 0 R >> >> /Contents ' + bo.cN + ' 0 R >>\nendobj\n'); }
-    }
+      else pushS(bo.n + ' 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + bo.pw + ' ' + bo.ph + '] /Resources << /XObject << /Im0 ' + bo.iN + ' 0 R >> >> /Contents ' + bo.cN + ' 0 R >>\nendobj\n');
+    });
     var xs = off; pushS('xref\n0 ' + next + '\n0000000000 65535 f \n');
     for (var xi = 1; xi < next; xi++) pushS(pad10(offs[xi] || 0) + ' 00000 n \n');
     pushS('trailer\n<< /Size ' + next + ' /Root 1 0 R >>\nstartxref\n' + xs + '\n%%EOF');
     return new Blob(chunks, { type: 'application/pdf' });
   }
-
   $('j2pFileInput').addEventListener('change', function() { addJ2pFiles(this.files); this.value = ''; });
   $('j2pCamInput').addEventListener('change', function() { addJ2pFiles(this.files); this.value = ''; });
   $('j2pDropzone').addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('is-drag'); });
   $('j2pDropzone').addEventListener('dragleave', function() { this.classList.remove('is-drag'); });
   $('j2pDropzone').addEventListener('drop', function(e) { e.preventDefault(); this.classList.remove('is-drag'); addJ2pFiles(e.dataTransfer.files); });
-  $('btnJ2pClear').addEventListener('click', function() {
-    j2pState.items.forEach(function(it) { if (it.objUrl) URL.revokeObjectURL(it.objUrl); });
-    j2pState.items = []; if (j2pState.lastPdfUrl) { URL.revokeObjectURL(j2pState.lastPdfUrl); j2pState.lastPdfUrl = ''; }
-    renderJ2pGrid();
-  });
+  $('btnJ2pClear').addEventListener('click', function() { j2pState.items.forEach(function(it) { URL.revokeObjectURL(it.objUrl); }); j2pState.items = []; renderJ2pGrid(); });
   $('j2pBatchBar').addEventListener('click', function(e) {
     var af = e.target.closest('[data-j2p-all-filter]');
-    if (af) {
-      var fv = af.getAttribute('data-j2p-all-filter');
-      j2pState.items.forEach(function(it) { it.filter = fv; rebuildPreview(it); });
-      renderJ2pGrid(); showToast('Filter "' + af.textContent.trim() + '" diterapkan ke semua foto.', 'ok');
-      return;
-    }
+    if (af) { var fv = af.getAttribute('data-j2p-all-filter'); j2pState.items.forEach(function(it) { it.filter = fv; rebuildPreview(it); }); renderJ2pGrid(); return; }
     var ar = e.target.closest('[data-j2p-all-rot]');
-    if (ar) {
-      var dg = parseInt(ar.getAttribute('data-j2p-all-rot'), 10) || 0;
-      j2pState.items.forEach(function(it) { it.deg = normDeg(it.deg + dg); rebuildPreview(it); });
-      renderJ2pGrid();
-    }
+    if (ar) { var dg = +ar.getAttribute('data-j2p-all-rot') || 0; j2pState.items.forEach(function(it) { it.deg = normDeg(it.deg + dg); rebuildPreview(it); }); renderJ2pGrid(); }
   });
   $('j2pGridWrap').addEventListener('click', function(e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-left')) moveJ2p(+b.getAttribute('data-left'), +b.getAttribute('data-left') - 1);
     else if (b.hasAttribute('data-right')) moveJ2p(+b.getAttribute('data-right'), +b.getAttribute('data-right') + 1);
     else if (b.hasAttribute('data-del')) { var idx = +b.getAttribute('data-del'); if (j2pState.items[idx]) { URL.revokeObjectURL(j2pState.items[idx].objUrl); j2pState.items.splice(idx, 1); renderJ2pGrid(); } }
-    else if (b.hasAttribute('data-rot')) { var ri = +b.getAttribute('data-rot'), d = +b.getAttribute('data-deg'); var it = j2pState.items[ri]; if (it) { it.deg = normDeg(it.deg + d); if (rebuildPreview(it)) renderJ2pGrid(); } }
-    else if (b.hasAttribute('data-flt')) { var fi = +b.getAttribute('data-flt'), fv = b.getAttribute('data-val'); var fit = j2pState.items[fi]; if (fit) { fit.filter = fv; rebuildPreview(fit); renderJ2pGrid(); } }
+    else if (b.hasAttribute('data-rot')) { var it = j2pState.items[+b.getAttribute('data-rot')]; if (it) { it.deg = normDeg(it.deg + (+b.getAttribute('data-deg'))); rebuildPreview(it); renderJ2pGrid(); } }
+    else if (b.hasAttribute('data-flt')) { var fit = j2pState.items[+b.getAttribute('data-flt')]; if (fit) { fit.filter = b.getAttribute('data-val'); rebuildPreview(fit); renderJ2pGrid(); } }
   });
-  $('j2pGridWrap').addEventListener('change', function(e) {
-    if (e.target.hasAttribute('data-jump')) moveJ2p(+e.target.getAttribute('data-jump'), +e.target.value);
-  });
+  $('j2pGridWrap').addEventListener('change', function(e) { if (e.target.hasAttribute('data-jump')) moveJ2p(+e.target.getAttribute('data-jump'), +e.target.value); });
   $('j2pGridWrap').addEventListener('input', function(e) {
     var t = e.target, it;
     if (t.hasAttribute('data-sl-deg')) { it = j2pState.items[+t.getAttribute('data-sl-deg')]; if (it) { it.deg = normDeg(t.value); if (rebuildPreview(it)) { var im = document.querySelector('.j2p-img[data-id="' + it.id + '"]'); if (im) im.src = it.previewUrl; var lb = document.querySelector('[data-lbl-deg="' + it.id + '"]'); if (lb) lb.textContent = it.deg + '\u00B0'; } } }
@@ -766,53 +779,34 @@
         var mode = $('j2pPageSize').value, q = parseFloat($('j2pQuality').value) || 0.88;
         var fn = ($('j2pFileName').value.trim() || 'Scan-Dokumen').replace(/[\\/:*?"<>|\r\n]+/g, ' ').trim();
         if (fn.toLowerCase().slice(-4) !== '.pdf') fn += '.pdf';
-        var pages = [];
-        for (var i = 0; i < j2pState.items.length; i++) {
-          var c = renderJ2pCanvas(j2pState.items[i], 2000);
-          var b64 = c.toDataURL('image/jpeg', q).split(',')[1] || '';
-          var bin = atob(b64), u = new Uint8Array(bin.length);
+        var pages = j2pState.items.map(function(it) {
+          var c = renderJ2pCanvas(it, 2000), b64 = c.toDataURL('image/jpeg', q).split(',')[1] || '', bin = atob(b64), u = new Uint8Array(bin.length);
           for (var k = 0; k < bin.length; k++) u[k] = bin.charCodeAt(k);
-          pages.push({ w: c.width, h: c.height, bytes: u });
-        }
+          return { w: c.width, h: c.height, bytes: u };
+        });
         var blob = buildPdfBlob(pages, mode);
         if (j2pState.lastPdfUrl) URL.revokeObjectURL(j2pState.lastPdfUrl);
         j2pState.lastPdfUrl = URL.createObjectURL(blob);
-        $('j2pResultWrap').innerHTML =
-          '<div class="card tone-yellow" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">' +
-            '<div><span class="badge badge-mint badge-pixel">PDF SIAP</span> <span class="badge">' + pages.length + ' Hal</span> <span class="badge mono">' + fmtSize(blob.size) + '</span>' +
-            '<div style="font-weight:800;margin-top:4px;word-break:break-word;">' + esc(fn) + '</div></div>' +
-            '<a class="btn btn-primary" href="' + j2pState.lastPdfUrl + '" download="' + esc(fn) + '">&#11015; Download PDF</a>' +
-          '</div>';
+        $('j2pResultWrap').innerHTML = '<div class="card tone-yellow" style="margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><div><span class="badge badge-mint badge-pixel">PDF SIAP</span> <span class="badge">' + pages.length + ' Hal</span> <span class="badge mono">' + fmtSize(blob.size) + '</span><div style="font-weight:800;margin-top:4px;">' + esc(fn) + '</div></div><a class="btn btn-primary" href="' + j2pState.lastPdfUrl + '" download="' + esc(fn) + '">&#11015; Download PDF</a></div>';
         showToast('PDF siap diunduh (' + fmtSize(blob.size) + ').', 'ok');
       } catch (e) { showToast('Gagal membuat PDF: ' + e.message, 'error'); }
       btn.disabled = false; btn.textContent = 'Buat PDF Sekarang';
     }, 30);
   });
-
-  // Pointer drag-and-drop (HP touch + PC mouse)
   (function() {
     var drag = null;
     function clearOver() { document.querySelectorAll('.j2p-drop-over').forEach(function(x) { x.classList.remove('j2p-drop-over'); }); }
-    function cancel() {
-      if (!drag) return;
-      if (drag.timer) clearTimeout(drag.timer);
-      if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost);
-      if (drag.card) drag.card.classList.remove('j2p-dragging');
-      clearOver(); drag = null;
-    }
+    function cancel() { if (!drag) return; if (drag.timer) clearTimeout(drag.timer); if (drag.ghost && drag.ghost.parentNode) drag.ghost.parentNode.removeChild(drag.ghost); if (drag.card) drag.card.classList.remove('j2p-dragging'); clearOver(); drag = null; }
     function start(cx, cy) {
-      if (!drag || drag.active) return;
-      drag.active = true;
-      var r = drag.card.getBoundingClientRect();
-      drag.ox = cx - r.left; drag.oy = cy - r.top;
+      if (!drag || drag.active) return; drag.active = true;
+      var r = drag.card.getBoundingClientRect(); drag.ox = cx - r.left; drag.oy = cy - r.top;
       var g = drag.card.cloneNode(true); g.classList.add('j2p-drag-ghost');
       g.style.width = Math.round(r.width) + 'px'; g.style.height = Math.round(r.height) + 'px';
       g.style.left = Math.round(cx - drag.ox) + 'px'; g.style.top = Math.round(cy - drag.oy) + 'px';
       document.body.appendChild(g); drag.ghost = g; drag.card.classList.add('j2p-dragging');
     }
     document.addEventListener('pointerdown', function(ev) {
-      if (j2pState.items.length < 2) return;
-      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      if (j2pState.items.length < 2) return; if (ev.pointerType === 'mouse' && ev.button !== 0) return;
       var tg = ev.target; if (!tg || !tg.closest || tg.closest('button, input, select, a, label')) return;
       var card = tg.closest('.j2p-card'); if (!card) return;
       var qz = !!tg.closest('.j2p-num-badge, .j2p-preview-wrap');
@@ -822,190 +816,265 @@
     document.addEventListener('pointermove', function(ev) {
       if (!drag || ev.pointerId !== drag.id) return;
       var dist = Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy);
-      if (!drag.active) {
-        if (drag.pt === 'mouse' || drag.qz) { if (dist >= 6) start(ev.clientX, ev.clientY); else return; }
-        else { if (dist > 10) cancel(); return; }
-      }
+      if (!drag.active) { if (drag.pt === 'mouse' || drag.qz) { if (dist >= 6) start(ev.clientX, ev.clientY); else return; } else { if (dist > 10) cancel(); return; } }
       if (ev.cancelable) ev.preventDefault();
       if (drag.ghost) { drag.ghost.style.left = Math.round(ev.clientX - drag.ox) + 'px'; drag.ghost.style.top = Math.round(ev.clientY - drag.oy) + 'px'; }
-      if (ev.clientY < 72) window.scrollBy(0, -10); else if (ev.clientY > window.innerHeight - 72) window.scrollBy(0, 10);
       clearOver();
-      var hit = document.elementFromPoint(ev.clientX, ev.clientY);
-      var ov = hit && hit.closest ? hit.closest('.j2p-card') : null;
-      if (ov && ov !== drag.card) { drag.to = +ov.getAttribute('data-idx'); ov.classList.add('j2p-drop-over'); }
-      else drag.to = drag.from;
+      var hit = document.elementFromPoint(ev.clientX, ev.clientY), ov = hit && hit.closest ? hit.closest('.j2p-card') : null;
+      if (ov && ov !== drag.card) { drag.to = +ov.getAttribute('data-idx'); ov.classList.add('j2p-drop-over'); } else drag.to = drag.from;
     }, { passive: false });
-    function end(ev) {
-      if (!drag || (ev && ev.pointerId !== drag.id)) return;
-      var a = drag.active, f = drag.from, t = drag.to; cancel();
-      if (a && f !== t) { moveJ2p(f, t); showToast('Urutan diubah: #' + (f + 1) + ' \u2192 #' + (t + 1), 'ok'); }
-    }
-    document.addEventListener('pointerup', end);
-    document.addEventListener('pointercancel', cancel);
+    function end(ev) { if (!drag || (ev && ev.pointerId !== drag.id)) return; var a = drag.active, f = drag.from, t = drag.to; cancel(); if (a && f !== t) moveJ2p(f, t); }
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', cancel);
   })();
-
   renderJ2pGrid();
 
-  /* ==================== TAB 2: COMPRESS & RESIZE FOTO ==================== */
+  /* ==================== 2. COMPRESS FOTO ==================== */
   var cmpState = { file: null, img: null, objUrl: '', outUrl: '' };
   function loadCmpFile(file) {
     if (!file || !/^image\//i.test(file.type || '')) { showToast('Pilih file gambar.', 'error'); return; }
     if (cmpState.objUrl) URL.revokeObjectURL(cmpState.objUrl);
     cmpState.file = file; cmpState.objUrl = URL.createObjectURL(file);
-    var im = new Image();
-    im.onload = function() {
-      cmpState.img = im;
-      $('cmpConfigCard').classList.remove('hidden');
-      $('cmpResultWrap').innerHTML = '';
-      runCompress();
-    };
-    im.src = cmpState.objUrl;
+    var im = new Image(); im.onload = function() { cmpState.img = im; $('cmpConfigCard').classList.remove('hidden'); runCompress(); }; im.src = cmpState.objUrl;
   }
   function runCompress() {
-    if (!cmpState.img || !cmpState.file) return;
-    var maxW = +$('cmpMaxWidth').value || 0;
-    var tgtBytes = (+$('cmpTargetKb').value || 0) * 1024;
-    var mime = $('cmpFormat').value || 'image/jpeg';
+    if (!cmpState.img) return;
+    var maxW = +$('cmpMaxWidth').value || 0, tgtBytes = (+$('cmpTargetKb').value || 0) * 1024, mime = $('cmpFormat').value || 'image/jpeg';
     var iw = cmpState.img.naturalWidth || 1, ih = cmpState.img.naturalHeight || 1;
     var sc = (maxW > 0 && Math.max(iw, ih) > maxW) ? (maxW / Math.max(iw, ih)) : 1;
     var cw = Math.max(1, Math.round(iw * sc)), ch = Math.max(1, Math.round(ih * sc));
     var c = document.createElement('canvas'); c.width = cw; c.height = ch;
-    var ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cw, ch);
-    ctx.drawImage(cmpState.img, 0, 0, cw, ch);
-
-    function finishWith(blob, qUsed) {
-      if (cmpState.outUrl) URL.revokeObjectURL(cmpState.outUrl);
-      cmpState.outUrl = URL.createObjectURL(blob);
-      var ext = mime === 'image/webp' ? '.webp' : '.jpg';
-      var base = (cmpState.file.name || 'foto').replace(/\.[a-z0-9]+$/i, '') + '-kompres' + ext;
-      var savedPct = cmpState.file.size > 0 ? Math.round((1 - blob.size / cmpState.file.size) * 100) : 0;
-      $('cmpResultWrap').innerHTML =
-        '<div class="cmp-compare">' +
-          '<div class="cmp-box"><span class="badge">SEBELUM</span><img src="' + cmpState.objUrl + '"><div class="mono" style="font-size:12px;font-weight:800;">' + fmtSize(cmpState.file.size) + ' &bull; ' + iw + '&times;' + ih + 'px</div></div>' +
-          '<div class="cmp-box tone-mint"><span class="badge badge-yellow">SESUDAH (' + (savedPct >= 0 ? '-' + savedPct + '%' : '+' + Math.abs(savedPct) + '%') + ')</span><img src="' + cmpState.outUrl + '"><div class="mono" style="font-size:12px;font-weight:800;">' + fmtSize(blob.size) + ' &bull; ' + cw + '&times;' + ch + 'px &bull; Q:' + Math.round(qUsed * 100) + '%</div><a class="btn btn-primary btn-sm" href="' + cmpState.outUrl + '" download="' + esc(base) + '">&#11015; Download Hasil</a></div>' +
-        '</div>';
+    var ctx = c.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(cmpState.img, 0, 0, cw, ch);
+    function done(blob, q) {
+      if (cmpState.outUrl) URL.revokeObjectURL(cmpState.outUrl); cmpState.outUrl = URL.createObjectURL(blob);
+      var ext = mime === 'image/webp' ? '.webp' : '.jpg', base = (cmpState.file.name || 'foto').replace(/\.[a-z0-9]+$/i, '') + '-kompres' + ext;
+      var pct = cmpState.file.size > 0 ? Math.round((1 - blob.size / cmpState.file.size) * 100) : 0;
+      $('cmpResultWrap').innerHTML = '<div class="cmp-compare"><div class="cmp-box"><span class="badge">SEBELUM</span><img src="' + cmpState.objUrl + '"><div class="mono" style="font-size:12px;font-weight:800;">' + fmtSize(cmpState.file.size) + ' &bull; ' + iw + '&times;' + ih + 'px</div></div><div class="cmp-box tone-mint"><span class="badge badge-yellow">SESUDAH (' + (pct >= 0 ? '-' + pct + '%' : '+' + Math.abs(pct) + '%') + ')</span><img src="' + cmpState.outUrl + '"><div class="mono" style="font-size:12px;font-weight:800;">' + fmtSize(blob.size) + ' &bull; Q:' + Math.round(q * 100) + '%</div><a class="btn btn-primary btn-sm" href="' + cmpState.outUrl + '" download="' + esc(base) + '">&#11015; Download</a></div></div>';
     }
-
-    if (tgtBytes === 0) {
-      c.toBlob(function(b) { if (b) finishWith(b, 0.82); }, mime, 0.82);
-      return;
-    }
+    if (tgtBytes === 0) { c.toBlob(function(b) { if (b) done(b, 0.82); }, mime, 0.82); return; }
     var lo = 0.15, hi = 0.94, tries = 0, best = null, bestQ = 0.82;
-    function step() {
-      var mid = (lo + hi) / 2;
-      c.toBlob(function(b) {
-        if (!b) return;
-        if (!best || b.size <= tgtBytes || (best.size > tgtBytes && b.size < best.size)) { best = b; bestQ = mid; }
-        if (b.size > tgtBytes) hi = mid; else lo = mid;
-        if (++tries >= 7 || hi - lo < 0.04) finishWith(best, bestQ); else step();
-      }, mime, mid);
-    }
-    step();
+    (function step() { var mid = (lo + hi) / 2; c.toBlob(function(b) { if (!b) return; if (!best || b.size <= tgtBytes || (best.size > tgtBytes && b.size < best.size)) { best = b; bestQ = mid; } if (b.size > tgtBytes) hi = mid; else lo = mid; if (++tries >= 7 || hi - lo < 0.04) done(best, bestQ); else step(); }, mime, mid); })();
   }
   $('cmpFileInput').addEventListener('change', function() { loadCmpFile(this.files[0]); this.value = ''; });
   $('cmpCamInput').addEventListener('change', function() { loadCmpFile(this.files[0]); this.value = ''; });
-  $('cmpDropzone').addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('is-drag'); });
-  $('cmpDropzone').addEventListener('dragleave', function() { this.classList.remove('is-drag'); });
-  $('cmpDropzone').addEventListener('drop', function(e) { e.preventDefault(); this.classList.remove('is-drag'); loadCmpFile(e.dataTransfer.files[0]); });
   $('btnCmpRun').addEventListener('click', runCompress);
 
-  /* ==================== TAB 3: TANDA TANGAN PNG ==================== */
-  var sigCanvas = $('sigCanvas');
-  var sigCtx = sigCanvas.getContext('2d');
-  var sigState = { ink: '#111111', width: 3, strokes: [], cur: null, ready: false };
-
+  /* ==================== 3. TANDA TANGAN PNG ==================== */
+  var sigCanvas = $('sigCanvas'), sigCtx = sigCanvas.getContext('2d'), sigState = { ink: '#111111', width: 3, strokes: [], cur: null, ready: false };
   function initSigCanvasSize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var rect = sigCanvas.getBoundingClientRect();
-    var w = Math.max(260, Math.round(rect.width || 600));
-    var h = 260;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), rect = sigCanvas.getBoundingClientRect(), w = Math.max(260, Math.round(rect.width || 600)), h = 260;
     if (sigState.ready && sigCanvas.width === Math.round(w * dpr)) return;
-    sigCanvas.width = Math.round(w * dpr);
-    sigCanvas.height = Math.round(h * dpr);
-    sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    sigState.ready = true;
-    redrawSig();
+    sigCanvas.width = Math.round(w * dpr); sigCanvas.height = Math.round(h * dpr); sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0); sigState.ready = true; redrawSig();
   }
-
   function redrawSig() {
-    var w = sigCanvas.width, h = sigCanvas.height;
-    sigCtx.save(); sigCtx.setTransform(1, 0, 0, 1, 0, 0); sigCtx.clearRect(0, 0, w, h); sigCtx.restore();
+    sigCtx.save(); sigCtx.setTransform(1, 0, 0, 1, 0, 0); sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height); sigCtx.restore();
     sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
-    for (var i = 0; i < sigState.strokes.length; i++) {
-      var st = sigState.strokes[i];
-      if (!st.pts.length) continue;
-      sigCtx.strokeStyle = st.ink; sigCtx.lineWidth = st.width;
-      sigCtx.beginPath(); sigCtx.moveTo(st.pts[0].x, st.pts[0].y);
+    sigState.strokes.forEach(function(st) {
+      if (!st.pts.length) return; sigCtx.strokeStyle = st.ink; sigCtx.lineWidth = st.width; sigCtx.beginPath(); sigCtx.moveTo(st.pts[0].x, st.pts[0].y);
       for (var j = 1; j < st.pts.length; j++) sigCtx.lineTo(st.pts[j].x, st.pts[j].y);
       if (st.pts.length === 1) sigCtx.lineTo(st.pts[0].x + 0.1, st.pts[0].y + 0.1);
       sigCtx.stroke();
-    }
-  }
-
-  function sigPos(ev) {
-    var r = sigCanvas.getBoundingClientRect();
-    return { x: ev.clientX - r.left, y: ev.clientY - r.top };
-  }
-  sigCanvas.addEventListener('pointerdown', function(ev) {
-    initSigCanvasSize();
-    sigCanvas.setPointerCapture(ev.pointerId);
-    var p = sigPos(ev);
-    sigState.cur = { ink: sigState.ink, width: sigState.width, pts: [p] };
-    sigState.strokes.push(sigState.cur);
-    redrawSig();
-  });
-  sigCanvas.addEventListener('pointermove', function(ev) {
-    if (!sigState.cur) return;
-    ev.preventDefault();
-    sigState.cur.pts.push(sigPos(ev));
-    redrawSig();
-  });
-  sigCanvas.addEventListener('pointerup', function() { sigState.cur = null; });
-  sigCanvas.addEventListener('pointercancel', function() { sigState.cur = null; });
-
-  document.querySelectorAll('.ink-dot').forEach(function(d) {
-    d.addEventListener('click', function() {
-      document.querySelectorAll('.ink-dot').forEach(function(x) { x.classList.toggle('active', x === d); });
-      sigState.ink = d.getAttribute('data-ink') || '#111111';
     });
-  });
-  $('sigThickness').addEventListener('input', function() {
-    sigState.width = parseFloat(this.value) || 3;
-    $('sigThickLbl').textContent = sigState.width + ' px';
-  });
+  }
+  function sigPos(ev) { var r = sigCanvas.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+  sigCanvas.addEventListener('pointerdown', function(ev) { initSigCanvasSize(); sigCanvas.setPointerCapture(ev.pointerId); sigState.cur = { ink: sigState.ink, width: sigState.width, pts: [sigPos(ev)] }; sigState.strokes.push(sigState.cur); redrawSig(); });
+  sigCanvas.addEventListener('pointermove', function(ev) { if (!sigState.cur) return; ev.preventDefault(); sigState.cur.pts.push(sigPos(ev)); redrawSig(); });
+  sigCanvas.addEventListener('pointerup', function() { sigState.cur = null; });
+  document.querySelectorAll('.ink-dot').forEach(function(d) { d.addEventListener('click', function() { document.querySelectorAll('.ink-dot').forEach(function(x) { x.classList.toggle('active', x === d); }); sigState.ink = d.getAttribute('data-ink'); }); });
+  $('sigThickness').addEventListener('input', function() { sigState.width = +this.value || 3; $('sigThickLbl').textContent = sigState.width + ' px'; });
   $('btnSigUndo').addEventListener('click', function() { sigState.strokes.pop(); redrawSig(); });
   $('btnSigClear').addEventListener('click', function() { sigState.strokes = []; redrawSig(); });
   $('btnSigDownload').addEventListener('click', function() {
-    if (!sigState.strokes.length) { showToast('Coret tanda tangan dulu ya!', 'error'); return; }
-    var outCanvas = sigCanvas;
+    if (!sigState.strokes.length) { showToast('Coret tanda tangan dulu!', 'error'); return; }
+    var out = sigCanvas;
     if ($('sigAutoTrim').checked) {
-      var w = sigCanvas.width, h = sigCanvas.height;
-      var data = sigCanvas.getContext('2d').getImageData(0, 0, w, h).data;
-      var minX = w, minY = h, maxX = 0, maxY = 0, found = false;
-      for (var y = 0; y < h; y++) {
-        for (var x = 0; x < w; x++) {
-          if (data[(y * w + x) * 4 + 3] > 10) {
-            found = true;
-            if (x < minX) minX = x; if (x > maxX) maxX = x;
-            if (y < minY) minY = y; if (y > maxY) maxY = y;
-          }
-        }
-      }
-      if (found) {
-        var pad = 16;
-        var sx = Math.max(0, minX - pad), sy = Math.max(0, minY - pad);
-        var sw = Math.min(w - sx, (maxX - minX) + pad * 2);
-        var sh = Math.min(h - sy, (maxY - minY) + pad * 2);
-        outCanvas = document.createElement('canvas'); outCanvas.width = sw; outCanvas.height = sh;
-        outCanvas.getContext('2d').drawImage(sigCanvas, sx, sy, sw, sh, 0, 0, sw, sh);
-      }
+      var w = sigCanvas.width, h = sigCanvas.height, data = sigCtx.getImageData(0, 0, w, h).data, minX = w, minY = h, maxX = 0, maxY = 0, found = false;
+      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 10) { found = true; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+      if (found) { var p = 16, sx = Math.max(0, minX - p), sy = Math.max(0, minY - p), sw = Math.min(w - sx, maxX - minX + p * 2), sh = Math.min(h - sy, maxY - minY + p * 2); out = document.createElement('canvas'); out.width = sw; out.height = sh; out.getContext('2d').drawImage(sigCanvas, sx, sy, sw, sh, 0, 0, sw, sh); }
     }
-    var a = document.createElement('a');
-    a.href = outCanvas.toDataURL('image/png');
-    a.download = 'Tanda-Tangan.png';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast('PNG transparan berhasil diunduh!', 'ok');
+    var a = document.createElement('a'); a.href = out.toDataURL('image/png'); a.download = 'Tanda-Tangan.png'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
   });
+
+  /* ==================== 4. WATERMARK KTP ==================== */
+  var wmImg = null, wmUrl = '';
+  function loadWmFile(f) {
+    if (!f || !/^image\//i.test(f.type || '')) return;
+    if (wmUrl) URL.revokeObjectURL(wmUrl); wmUrl = URL.createObjectURL(f);
+    var im = new Image(); im.onload = function() { wmImg = im; $('wmWorkCard').classList.remove('hidden'); drawWm(); }; im.src = wmUrl;
+  }
+  function drawWm() {
+    if (!wmImg) return;
+    var c = $('wmCanvas'), iw = wmImg.naturalWidth || 1, ih = wmImg.naturalHeight || 1;
+    var sc = Math.min(1, 1400 / Math.max(iw, ih)); c.width = Math.round(iw * sc); c.height = Math.round(ih * sc);
+    var ctx = c.getContext('2d'); ctx.drawImage(wmImg, 0, 0, c.width, c.height);
+    var txt = ($('wmText').value.trim() || 'HANYA UNTUK VERIFIKASI');
+    if ($('wmAddDate').checked) { var d = new Date(); txt += ' \u2022 ' + d.toLocaleDateString('id-ID'); }
+    var op = (+$('wmOpacity').value || 42) / 100, szPct = (+$('wmSize').value || 100) / 100;
+    $('wmOpLbl').textContent = Math.round(op * 100) + '%'; $('wmSzLbl').textContent = Math.round(szPct * 100) + '%';
+    var fSize = Math.max(14, Math.round(c.width * 0.042 * szPct));
+    ctx.save(); ctx.globalAlpha = op; ctx.fillStyle = $('wmColor').value || '#DC2626';
+    ctx.font = '800 ' + fSize + 'px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if ($('wmMode').value === 'single') {
+      ctx.translate(c.width / 2, c.height / 2); ctx.rotate(-22 * Math.PI / 180); ctx.fillText(txt, 0, 0);
+    } else {
+      ctx.rotate(-28 * Math.PI / 180);
+      var stepX = Math.max(160, ctx.measureText(txt).width + fSize * 1.4), stepY = fSize * 3.1;
+      for (var y = -c.height; y < c.height * 2; y += stepY) for (var x = -c.width; x < c.width * 2; x += stepX) ctx.fillText(txt, x, y);
+    }
+    ctx.restore();
+  }
+  $('wmFileInput').addEventListener('change', function() { loadWmFile(this.files[0]); this.value = ''; });
+  $('wmCamInput').addEventListener('change', function() { loadWmFile(this.files[0]); this.value = ''; });
+  ['wmText', 'wmMode', 'wmColor', 'wmOpacity', 'wmSize', 'wmAddDate'].forEach(function(id) { $(id).addEventListener('input', drawWm); $(id).addEventListener('change', drawWm); });
+  $('btnWmDownload').addEventListener('click', function() {
+    if (!wmImg) return;
+    var a = document.createElement('a'); a.href = $('wmCanvas').toDataURL('image/jpeg', 0.92); a.download = 'Dokumen-Watermark.jpg'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Foto ber-watermark berhasil diunduh!', 'ok');
+  });
+
+  /* ==================== 5. PASFOTO 2x3 / 3x4 / 4x6 ==================== */
+  var pfImg = null, pfUrl = '';
+  function getPfRatio() { var v = $('pfSize').value; return v === '2x3' ? [2, 3] : (v === '4x6' ? [4, 6] : [3, 4]); }
+  function loadPfFile(f) {
+    if (!f || !/^image\//i.test(f.type || '')) return;
+    if (pfUrl) URL.revokeObjectURL(pfUrl); pfUrl = URL.createObjectURL(f);
+    var im = new Image(); im.onload = function() { pfImg = im; $('pfWorkCard').classList.remove('hidden'); drawPf($('pfCanvas'), 360); }; im.src = pfUrl;
+  }
+  function drawPf(canvas, baseW) {
+    if (!pfImg) return;
+    var rt = getPfRatio(), cw = baseW, ch = Math.round(baseW * (rt[1] / rt[0]));
+    canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext('2d'); ctx.fillStyle = $('pfBg').value || '#D90429'; ctx.fillRect(0, 0, cw, ch);
+    var z = (+$('pfZoom').value || 100) / 100, oyPct = (+$('pfOffY').value || 0) / 100;
+    $('pfZoomLbl').textContent = Math.round(z * 100) + '%'; $('pfOffYLbl').textContent = String($('pfOffY').value);
+    var iw = pfImg.naturalWidth || 1, ih = pfImg.naturalHeight || 1;
+    var sc = Math.max(cw / iw, ch / ih) * z, dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(pfImg, (cw - dw) / 2, (ch - dh) / 2 + oyPct * ch, dw, dh);
+  }
+  $('pfFileInput').addEventListener('change', function() { loadPfFile(this.files[0]); this.value = ''; });
+  $('pfCamInput').addEventListener('change', function() { loadPfFile(this.files[0]); this.value = ''; });
+  ['pfSize', 'pfBg', 'pfZoom', 'pfOffY'].forEach(function(id) { $(id).addEventListener('input', function() { drawPf($('pfCanvas'), 360); }); $(id).addEventListener('change', function() { drawPf($('pfCanvas'), 360); }); });
+  $('btnPfSingle').addEventListener('click', function() {
+    if (!pfImg) return; var c = document.createElement('canvas'); drawPf(c, 900);
+    var a = document.createElement('a'); a.href = c.toDataURL('image/jpeg', 0.94); a.download = 'Pasfoto-' + $('pfSize').value + '.jpg'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Pasfoto siap cetak diunduh!', 'ok');
+  });
+  $('btnPfSheet').addEventListener('click', function() {
+    if (!pfImg) return;
+    var single = document.createElement('canvas'); drawPf(single, 480);
+    var sheet = document.createElement('canvas'); sheet.width = 1800; sheet.height = 1200; // 4R 300dpi landscape
+    var ctx = sheet.getContext('2d'); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1800, 1200);
+    var cols = 3, rows = 2, padX = 90, padY = 50, pw = Math.floor((1800 - padX * (cols + 1)) / cols), ph = Math.round(pw * (single.height / single.width));
+    if (ph * rows + padY * (rows + 1) > 1200) { ph = Math.floor((1200 - padY * (rows + 1)) / rows); pw = Math.round(ph * (single.width / single.height)); padX = Math.floor((1800 - pw * cols) / (cols + 1)); }
+    for (var r = 0; r < rows; r++) for (var cl = 0; cl < cols; cl++) {
+      var x = padX + cl * (pw + padX), y = padY + r * (ph + padY);
+      ctx.drawImage(single, x, y, pw, ph);
+      ctx.strokeStyle = '#CBD5E1'; ctx.lineWidth = 2; ctx.strokeRect(x, y, pw, ph);
+    }
+    var a = document.createElement('a'); a.href = sheet.toDataURL('image/jpeg', 0.94); a.download = 'Lembar-4R-Pasfoto-' + $('pfSize').value + '.jpg'; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    showToast('Lembar 4R (6 pasfoto) diunduh!', 'ok');
+  });
+
+  /* ==================== 6. SPLIT BILL NONGKRONG ==================== */
+  var sbItems = [];
+  function renderSplitBill() {
+    var box = $('sbList');
+    if (!sbItems.length) { box.innerHTML = '<div class="hint" style="margin-bottom:8px;">Belum ada item. Tambahkan nama &amp; harga makanan/minuman di atas.</div>'; $('sbResult').innerHTML = ''; return; }
+    var sub = 0, html = '';
+    sbItems.forEach(function(it, i) {
+      sub += it.price;
+      html += '<div class="list-row"><strong>' + esc(it.name) + '</strong><div style="display:flex;gap:8px;align-items:center;"><span class="mono" style="font-weight:800;">' + fmtRp(it.price) + '</span><button type="button" class="btn btn-danger btn-sm btn-icon" data-sb-del="' + i + '">&#10005;</button></div></div>';
+    });
+    box.innerHTML = html;
+    var taxPct = Math.max(0, +$('sbTax').value || 0), fee = Math.max(0, +$('sbFee').value || 0), disc = Math.max(0, +$('sbDisc').value || 0);
+    var taxAmt = sub * (taxPct / 100), grand = Math.max(0, sub + taxAmt + fee - disc);
+    var waLines = ['*RINCIAN SPLIT BILL*'];
+    var outHtml = '<div class="card tone-aqua" style="margin:0;"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px;"><div><span class="badge badge-yellow">GRAND TOTAL</span> <strong class="mono" style="font-size:17px;">' + fmtRp(grand) + '</strong></div><button type="button" class="btn btn-primary btn-sm" id="btnSbCopyWa">Salin Format WA</button></div>';
+    sbItems.forEach(function(it) {
+      var share = sub > 0 ? Math.round((it.price / sub) * grand) : 0;
+      waLines.push('• ' + it.name + ': ' + fmtRp(share));
+      outHtml += '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1.5px dashed rgba(26,26,46,0.2);"><strong>' + esc(it.name) + '</strong><span class="mono" style="font-weight:800;">' + fmtRp(share) + '</span></div>';
+    });
+    waLines.push('━━━━━━━━━━\nTotal: *' + fmtRp(grand) + '*');
+    outHtml += '</div>';
+    $('sbResult').innerHTML = outHtml;
+    $('btnSbCopyWa').addEventListener('click', function() { copyText(waLines.join('\n'), 'Rincian Split Bill siap paste ke WA!'); });
+  }
+  $('btnSbAdd').addEventListener('click', function() {
+    var n = $('sbName').value.trim(), p = +$('sbPrice').value || 0;
+    if (!n || p <= 0) { showToast('Isi nama dan harga > 0.', 'error'); return; }
+    sbItems.push({ name: n, price: p }); $('sbName').value = ''; $('sbPrice').value = ''; $('sbName').focus(); renderSplitBill();
+  });
+  $('sbList').addEventListener('click', function(e) { var b = e.target.closest('[data-sb-del]'); if (b) { sbItems.splice(+b.getAttribute('data-sb-del'), 1); renderSplitBill(); } });
+  ['sbTax', 'sbFee', 'sbDisc'].forEach(function(id) { $(id).addEventListener('input', renderSplitBill); });
+  renderSplitBill();
+
+  /* ==================== 7. KALKULATOR IPK ==================== */
+  var ipkItems = [];
+  function renderIpk() {
+    var box = $('ipkList'), sum = $('ipkSummary');
+    if (!ipkItems.length) { box.innerHTML = '<div class="hint" style="margin-bottom:8px;">Tambahkan mata kuliah untuk mulai menghitung IP semester.</div>'; sum.innerHTML = ''; return; }
+    var totSks = 0, totMutu = 0, html = '';
+    ipkItems.forEach(function(it, i) {
+      totSks += it.sks; totMutu += it.sks * it.grade;
+      html += '<div class="list-row"><div><strong>' + esc(it.mk) + '</strong> <span class="badge">' + it.sks + ' SKS</span></div><div style="display:flex;gap:8px;align-items:center;"><span class="badge badge-yellow mono">' + it.label + '</span><button type="button" class="btn btn-danger btn-sm btn-icon" data-ipk-del="' + i + '">&#10005;</button></div></div>';
+    });
+    box.innerHTML = html;
+    var ip = totSks > 0 ? (totMutu / totSks) : 0;
+    var pred = ip >= 3.51 ? 'Cumlaude / Sangat Memuaskan' : (ip >= 3.0 ? 'Memuaskan' : 'Perlu Ditingkatkan');
+    sum.innerHTML =
+      '<div class="kpi-card tone-yellow"><div class="kpi-lbl">Total SKS</div><div class="kpi-val">' + totSks + '</div></div>' +
+      '<div class="kpi-card tone-mint"><div class="kpi-lbl">IP Semester</div><div class="kpi-val">' + ip.toFixed(2) + '</div></div>' +
+      '<div class="kpi-card tone-lilac"><div class="kpi-lbl">Predikat</div><div class="kpi-val" style="font-size:14px;">' + pred + '</div></div>';
+  }
+  $('btnIpkAdd').addEventListener('click', function() {
+    var mk = $('ipkMk').value.trim() || ('Matkul ' + (ipkItems.length + 1)), sks = Math.max(1, +$('ipkSks').value || 3);
+    var sel = $('ipkGrade'), grade = parseFloat(sel.value) || 0, label = sel.options[sel.selectedIndex].text;
+    ipkItems.push({ mk: mk, sks: sks, grade: grade, label: label }); $('ipkMk').value = ''; $('ipkMk').focus(); renderIpk();
+  });
+  $('ipkList').addEventListener('click', function(e) { var b = e.target.closest('[data-ipk-del]'); if (b) { ipkItems.splice(+b.getAttribute('data-ipk-del'), 1); renderIpk(); } });
+  renderIpk();
+
+  /* ==================== 8. LOT & RISK CALCULATOR XAUUSD ==================== */
+  function calcXau() {
+    var modal = Math.max(1, parseFloat($('xcModal').value) || 0);
+    var riskPct = Math.max(0.1, parseFloat($('xcRisk').value) || 0);
+    var slUsd = Math.max(0.1, parseFloat($('xcSl').value) || 1);
+    var kurs = Math.max(1, parseFloat($('xcKurs').value) || 16000);
+    var riskUsd = modal * (riskPct / 100);
+    // 1.00 lot XAUUSD = 100 oz -> gerak $1 harga emas = $100 PnL
+    var lot = Math.max(0.01, Math.floor((riskUsd / (slUsd * 100)) * 100) / 100);
+    var actualRisk = lot * slUsd * 100;
+    $('xcResult').innerHTML =
+      '<div class="kpi-card tone-peach"><div class="kpi-lbl">Risiko Maksimal</div><div class="kpi-val">$' + actualRisk.toFixed(2) + '</div><div class="hint">' + fmtRp(actualRisk * kurs) + '</div></div>' +
+      '<div class="kpi-card tone-yellow"><div class="kpi-lbl">Lot Aman XAUUSD</div><div class="kpi-val">' + lot.toFixed(2) + ' Lot</div><div class="hint">SL $' + slUsd.toFixed(1) + ' harga emas</div></div>' +
+      '<div class="kpi-card tone-mint"><div class="kpi-lbl">Target TP 1:2 / 1:3</div><div class="kpi-val" style="font-size:15px;">$' + (actualRisk * 2).toFixed(2) + ' / $' + (actualRisk * 3).toFixed(2) + '</div><div class="hint">' + fmtRp(actualRisk * 2 * kurs) + ' / ' + fmtRp(actualRisk * 3 * kurs) + '</div></div>';
+  }
+  ['xcModal', 'xcRisk', 'xcSl', 'xcKurs'].forEach(function(id) { $(id).addEventListener('input', calcXau); });
+  calcXau();
+
+  /* ==================== 9. PASSWORD GENERATOR ==================== */
+  function genPassword() {
+    var len = +$('pgLen').value || 16; $('pgLenLbl').textContent = String(len);
+    var pool = '';
+    if ($('pgUp').checked) pool += 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    if ($('pgLow').checked) pool += 'abcdefghijkmnopqrstuvwxyz';
+    if ($('pgNum').checked) pool += '23456789';
+    if ($('pgSym').checked) pool += '!@#$%^&*()-_=+[]{}';
+    if (!pool) { showToast('Centang minimal 1 jenis karakter.', 'error'); return; }
+    var arr = new Uint32Array(len);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
+    else for (var k = 0; k < len; k++) arr[k] = Math.floor(Math.random() * 1000000);
+    var out = ''; for (var i = 0; i < len; i++) out += pool.charAt(arr[i] % pool.length);
+    $('pgOutput').value = out;
+    var score = (len >= 12 ? 30 : 15) + (len >= 18 ? 20 : 0) + ($('pgUp').checked ? 12 : 0) + ($('pgLow').checked ? 12 : 0) + ($('pgNum').checked ? 13 : 0) + ($('pgSym').checked ? 13 : 0);
+    var fill = $('pgStrFill'), lbl = $('pgStrLbl');
+    fill.style.width = Math.min(100, score) + '%';
+    fill.style.background = score >= 80 ? '#5FD673' : (score >= 55 ? '#FFD43B' : '#FF8787');
+    lbl.textContent = 'Kekuatan: ' + (score >= 80 ? 'Sangat Kuat' : (score >= 55 ? 'Cukup Kuat' : 'Lemah'));
+  }
+  $('btnPgGen').addEventListener('click', genPassword);
+  $('btnPgCopy').addEventListener('click', function() { copyText($('pgOutput').value, 'Password berhasil disalin!'); });
+  ['pgLen', 'pgUp', 'pgLow', 'pgNum', 'pgSym'].forEach(function(id) { $(id).addEventListener('input', genPassword); $(id).addEventListener('change', genPassword); });
 })();
 </script>
 </body>
