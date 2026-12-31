@@ -1056,6 +1056,40 @@
               <button type="button" class="btn btn-sm" data-nav-tool="home">&larr; Semua Alat</button>
             </div>
           </div>
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 style="margin:0;font-size:14px;font-weight:900;letter-spacing:0.4px;">HARGA EMAS LIVE (XAU/USD)</h3>
+                <span id="xauLiveBadge" class="badge badge-pixel">MENUNGGU</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span id="xauLiveMeta" class="hint" style="margin:0;">Auto-update tiap 10 dtk</span>
+                <button type="button" class="btn btn-sm" id="btnXauApplyKurs">Pakai Kurs</button>
+                <button type="button" class="btn btn-blue btn-sm" id="btnXauRefreshLive">Refresh</button>
+              </div>
+            </div>
+            <div class="kpi-row" style="margin-top:0;margin-bottom:12px;">
+              <div class="kpi-card tone-yellow">
+                <div class="kpi-lbl">Spot XAU / USD (oz)</div>
+                <div id="xauSpotUsd" class="kpi-val mono">-</div>
+                <div id="xauSpotSrc" class="hint">Menghubungkan...</div>
+              </div>
+              <div class="kpi-card tone-blue">
+                <div class="kpi-lbl">Kurs USD &rarr; IDR</div>
+                <div id="xauLiveKurs" class="kpi-val mono">-</div>
+                <div class="hint">open.er-api.com</div>
+              </div>
+              <div class="kpi-card tone-mint">
+                <div class="kpi-lbl">Estimasi / Gram (Rp)</div>
+                <div id="xauPerGramIdr" class="kpi-val mono">-</div>
+                <div class="hint">1 troy oz = 31,1035 g</div>
+              </div>
+            </div>
+            <div id="xauTvWrap" style="width:100%;min-height:220px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--card);">
+              <div class="hint" style="padding:16px;text-align:center;">Grafik TradingView OANDA:XAUUSD dimuat saat alat dibuka...</div>
+            </div>
+            <p class="hint" style="margin-top:8px;margin-bottom:0;">Catatan: grafik TradingView live per detik tanpa API key. Harga spot global bisa selisih tipis ($0,2–$1,5) dibanding broker MT4/MT5 &amp; berbeda dari harga ritel emas fisik (Antam).</p>
+          </div>
           <div class="card">
             <div class="form-grid">
               <div class="field"><label for="xcModal">Modal Akun (USD $)</label><input id="xcModal" class="input mono" type="number" min="1" step="10" value="100"></div>
@@ -1285,6 +1319,7 @@
     if (dark) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
     if ($('btnToolsTheme')) $('btnToolsTheme').textContent = dark ? 'Siang' : 'Malam';
+    if (typeof xauMountTradingView === 'function' && activeTool === 'xaucalc') xauMountTradingView(true);
   }
   try { applyToolsTheme(localStorage.getItem('kh_theme') || 'light'); } catch (e) {}
   $('btnToolsTheme').addEventListener('click', function() {
@@ -1349,7 +1384,8 @@
     $('topSub').textContent = meta ? meta.desc : '9 alat offline privat — diproses 100% di browser kamu';
     document.title = meta ? (meta.title + ' — KotakHub Tools') : 'KotakHub Tools — 9 Alat Offline Privat';
     if (key === 'ttd') setTimeout(initSigCanvasSize, 40);
-    if (key === 'xaucalc') calcXau();
+    if (key === 'xaucalc') { calcXau(); xauOnOpen(); }
+    else if (typeof xauOnClose === 'function') xauOnClose();
     if (key === 'passgen' && !$('pgOutput').value) genPassword();
     if (key === 'downloader') dlInit();
     if (location.hash !== '#' + activeTool) {
@@ -1802,6 +1838,153 @@
   }
   ['xcModal', 'xcRisk', 'xcSl', 'xcKurs'].forEach(function(id) { $(id).addEventListener('input', calcXau); });
   calcXau();
+
+  /* --- LIVE XAU/USD + USD/IDR + TRADINGVIEW WIDGET (LAZY, ANTI-ERROR) --- */
+  var _xauLiveTimer = null;
+  var _xauTvThemeLoaded = '';
+  var _xauLiveData = { spot: 0, kurs: 0, src: '' };
+  var _xauInFlight = false;
+
+  function xauIsPanelVisible() {
+    var p = $('panel-xaucalc');
+    return !!(p && !p.classList.contains('hidden'));
+  }
+
+  function xauMountTradingView(forceReload) {
+    var wrap = $('xauTvWrap');
+    if (!wrap) return;
+    var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var th = isDark ? 'dark' : 'light';
+    if (!forceReload && _xauTvThemeLoaded === th && wrap.querySelector('iframe')) return;
+    _xauTvThemeLoaded = th;
+    wrap.innerHTML = '';
+    var holder = document.createElement('div');
+    holder.className = 'tradingview-widget-container';
+    holder.style.width = '100%';
+    holder.style.height = '240px';
+    var inner = document.createElement('div');
+    inner.className = 'tradingview-widget-container__widget';
+    inner.style.width = '100%';
+    inner.style.height = '100%';
+    holder.appendChild(inner);
+    var scr = document.createElement('script');
+    scr.type = 'text/javascript';
+    scr.async = true;
+    scr.src = 'https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js';
+    scr.text = JSON.stringify({
+      symbol: 'OANDA:XAUUSD',
+      width: '100%',
+      height: 240,
+      locale: 'id',
+      dateRange: '1D',
+      colorTheme: th,
+      isTransparent: false,
+      autosize: false,
+      largeChartUrl: ''
+    });
+    holder.appendChild(scr);
+    wrap.appendChild(holder);
+  }
+
+  function xauRenderLiveStats() {
+    if ($('xauSpotUsd')) $('xauSpotUsd').textContent = _xauLiveData.spot > 0 ? ('$' + _xauLiveData.spot.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : '-';
+    if ($('xauSpotSrc')) $('xauSpotSrc').textContent = _xauLiveData.src || 'Menunggu data...';
+    if ($('xauLiveKurs')) $('xauLiveKurs').textContent = _xauLiveData.kurs > 0 ? fmtRp(_xauLiveData.kurs) : '-';
+    if ($('xauPerGramIdr')) {
+      var perG = (_xauLiveData.spot > 0 && _xauLiveData.kurs > 0) ? ((_xauLiveData.spot / 31.1034768) * _xauLiveData.kurs) : 0;
+      $('xauPerGramIdr').textContent = perG > 0 ? fmtRp(perG) : '-';
+    }
+  }
+
+  function xauFetchSpotPrice() {
+    // Prioritas 1: gold-api.com (publik tanpa API key)
+    return fetch('https://api.gold-api.com/price/XAU', { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d) {
+        var val = Number(d && d.price);
+        if (!val || val <= 0) throw new Error('Format tidak valid');
+        return { price: val, src: 'gold-api.com' };
+      })
+      .catch(function() {
+        // Fallback 2: goldprice.org publik
+        return fetch('https://data-asg.goldprice.org/dbXRates/USD', { cache: 'no-store' })
+          .then(function(r2) { if (!r2.ok) throw new Error('HTTP ' + r2.status); return r2.json(); })
+          .then(function(d2) {
+            var it = d2 && Array.isArray(d2.items) ? d2.items[0] : null;
+            var v2 = Number(it && it.xauPrice);
+            if (!v2 || v2 <= 0) throw new Error('Format tidak valid');
+            return { price: v2, src: 'goldprice.org' };
+          });
+      });
+  }
+
+  function xauFetchKursIdr() {
+    return fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d) {
+        var idr = Number(d && d.rates && d.rates.IDR);
+        if (!idr || idr <= 0) throw new Error('Kurs tidak valid');
+        return idr;
+      });
+  }
+
+  function xauFetchLivePrices(isManual) {
+    if (_xauInFlight) return;
+    _xauInFlight = true;
+    var badge = $('xauLiveBadge');
+    if (badge && isManual) { badge.className = 'badge badge-pixel badge-yellow'; badge.textContent = 'MEMUAT...'; }
+    Promise.allSettled([xauFetchSpotPrice(), xauFetchKursIdr()]).then(function(resArr) {
+      _xauInFlight = false;
+      var okAny = false;
+      if (resArr[0] && resArr[0].status === 'fulfilled' && resArr[0].value) {
+        _xauLiveData.spot = resArr[0].value.price;
+        _xauLiveData.src = resArr[0].value.src;
+        okAny = true;
+      } else if (!_xauLiveData.spot) {
+        _xauLiveData.src = 'Gunakan grafik TradingView';
+      }
+      if (resArr[1] && resArr[1].status === 'fulfilled' && resArr[1].value > 0) {
+        _xauLiveData.kurs = Math.round(resArr[1].value);
+        okAny = true;
+      }
+      xauRenderLiveStats();
+      var tm = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      if (badge) {
+        badge.className = 'badge badge-pixel ' + (okAny ? 'badge-mint' : 'badge-peach');
+        badge.textContent = okAny ? 'LIVE' : 'API SIBUK';
+      }
+      if ($('xauLiveMeta')) $('xauLiveMeta').textContent = okAny ? ('Update: ' + tm + ' (tiap 10 dtk)') : 'Grafik TradingView tetap live';
+      if (isManual && okAny) showToast('Harga emas live diperbarui!', 'ok');
+      if (isManual && !okAny) showToast('Angka JSON sibuk, lihat grafik TradingView.', 'info');
+    });
+  }
+
+  function xauOnOpen() {
+    xauMountTradingView(false);
+    xauFetchLivePrices(false);
+    if (_xauLiveTimer) clearInterval(_xauLiveTimer);
+    _xauLiveTimer = setInterval(function() {
+      if (xauIsPanelVisible() && document.visibilityState === 'visible') xauFetchLivePrices(false);
+    }, 10000);
+  }
+
+  function xauOnClose() {
+    if (_xauLiveTimer) { clearInterval(_xauLiveTimer); _xauLiveTimer = null; }
+  }
+
+  if ($('btnXauRefreshLive')) $('btnXauRefreshLive').addEventListener('click', function() { xauFetchLivePrices(true); });
+  if ($('btnXauApplyKurs')) $('btnXauApplyKurs').addEventListener('click', function() {
+    if (_xauLiveData.kurs > 0) {
+      $('xcKurs').value = String(_xauLiveData.kurs);
+      calcXau();
+      showToast('Kurs live ' + fmtRp(_xauLiveData.kurs) + ' diterapkan!', 'ok');
+    } else {
+      showToast('Kurs live belum termuat, klik Refresh dulu.', 'error');
+    }
+  });
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && xauIsPanelVisible()) xauFetchLivePrices(false);
+  });
 
   /* ==================== 9. PASSWORD GENERATOR ==================== */
   function genPassword() {
