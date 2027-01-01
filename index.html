@@ -2441,7 +2441,7 @@
   });
   $('btnDlSaveCfg').addEventListener('click', function() {
     var u = $('dlApiUrlInput').value.trim();
-    if (!/^https:\/\/script\.google\.com\//i.test(u)) { showToast('URL harus berawalan https://script.google.com/', 'error'); return; }
+    if (!/^https:\/\/script\.google\.com\//i.test(u) && !/^https:\/\/[^/]+\.vercel\.app(\/|$)/i.test(u)) { showToast('URL harus berawalan https://script.google.com/ atau https://...vercel.app/', 'error'); return; }
     dlState.apiUrl = u;
     try { localStorage.setItem('kh_tools_api_url', u); } catch (e) {}
     $('dlServerCfgBox').classList.add('hidden');
